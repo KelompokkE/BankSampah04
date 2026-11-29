@@ -10,19 +10,35 @@ use Illuminate\Validation\ValidationException;
 
 class PenimbanganController extends Controller
 {
-    // Menampilkan seluruh riwayat penimbangan
-    public function index()
+    // Menampilkan halaman penimbangan atau JSON untuk API
+    public function index(Request $request)
     {
         $penimbangan = Penimbangan::with('jenisSampah')
             ->orderBy('tanggal', 'desc')
             ->orderBy('id', 'desc')
             ->get();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Data penimbangan berhasil diambil.',
-            'data' => $penimbangan,
-        ]);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Data penimbangan berhasil diambil.',
+                'data' => $penimbangan,
+            ]);
+        }
+
+        $jenisSampah = JenisSampah::orderBy('nama')->get();
+
+        $totalBerat = $penimbangan->sum('berat');
+        $totalNilai = $penimbangan->sum('total');
+        $totalTransaksi = $penimbangan->count();
+
+        return view('admin.penimbangan.index', compact(
+            'penimbangan',
+            'jenisSampah',
+            'totalBerat',
+            'totalNilai',
+            'totalTransaksi'
+        ));
     }
 
     // Menambahkan data penimbangan
@@ -40,15 +56,16 @@ class PenimbanganController extends Controller
 
         $penimbangan = DB::transaction(function () use ($validated) {
             $jenisSampah = JenisSampah::where('aktif', true)
-    ->whereKey($validated['jenis_sampah_id'])
-    ->lockForUpdate()
-    ->first();
+                ->whereKey($validated['jenis_sampah_id'])
+                ->lockForUpdate()
+                ->first();
 
-if (!$jenisSampah) {
-    throw ValidationException::withMessages([
-        'jenis_sampah_id' => 'Jenis sampah sudah dinonaktifkan atau tidak tersedia.',
-    ]);
-}
+            if (!$jenisSampah) {
+                throw ValidationException::withMessages([
+                    'jenis_sampah_id' =>
+                        'Jenis sampah sudah dinonaktifkan atau tidak tersedia.',
+                ]);
+            }
 
             $harga = $jenisSampah->harga_per_kg;
             $total = (float) $validated['berat'] * (float) $harga;
@@ -61,6 +78,12 @@ if (!$jenisSampah) {
                 'total' => $total,
             ]);
         });
+
+        if (!$request->expectsJson()) {
+            return redirect()
+                ->route('admin.penimbangan.index')
+                ->with('success', 'Data penimbangan berhasil ditambahkan.');
+        }
 
         return response()->json([
             'success' => true,
@@ -84,31 +107,29 @@ if (!$jenisSampah) {
 
         $penimbangan = DB::transaction(function () use ($validated, $penimbangan) {
             $jenisSampah = JenisSampah::whereKey($validated['jenis_sampah_id'])
-    ->lockForUpdate()
-    ->first();
+                ->lockForUpdate()
+                ->first();
 
-if (!$jenisSampah) {
-    throw ValidationException::withMessages([
-        'jenis_sampah_id' => 'Jenis sampah tidak ditemukan.',
-    ]);
-}
+            if (!$jenisSampah) {
+                throw ValidationException::withMessages([
+                    'jenis_sampah_id' => 'Jenis sampah tidak ditemukan.',
+                ]);
+            }
 
-// Jika jenis sampah diganti, jenis baru harus aktif
-if (
-    (int) $penimbangan->jenis_sampah_id !== (int) $jenisSampah->id
-    && !$jenisSampah->aktif
-) {
-    throw ValidationException::withMessages([
-        'jenis_sampah_id' => 'Jenis sampah yang dipilih sudah dinonaktifkan.',
-    ]);
-}
+            if (
+                (int) $penimbangan->jenis_sampah_id !== (int) $jenisSampah->id
+                && !$jenisSampah->aktif
+            ) {
+                throw ValidationException::withMessages([
+                    'jenis_sampah_id' =>
+                        'Jenis sampah yang dipilih sudah dinonaktifkan.',
+                ]);
+            }
 
             $penimbangan->tanggal = $validated['tanggal'];
             $penimbangan->jenis_sampah_id = $jenisSampah->id;
             $penimbangan->berat = $validated['berat'];
 
-            // Gunakan harga lama jika jenis sampah tidak berubah
-            // Jika jenis berubah, gunakan harga terbaru
             if ($penimbangan->isDirty('jenis_sampah_id')) {
                 $penimbangan->harga_per_kg = $jenisSampah->harga_per_kg;
             }
@@ -122,6 +143,12 @@ if (
             return $penimbangan;
         });
 
+        if (!$request->expectsJson()) {
+            return redirect()
+                ->route('admin.penimbangan.index')
+                ->with('success', 'Data penimbangan berhasil diperbarui.');
+        }
+
         return response()->json([
             'success' => true,
             'message' => 'Data penimbangan berhasil diperbarui.',
@@ -130,9 +157,15 @@ if (
     }
 
     // Menghapus data penimbangan
-    public function destroy(Penimbangan $penimbangan)
+    public function destroy(Request $request, Penimbangan $penimbangan)
     {
         $penimbangan->delete();
+
+        if (!$request->expectsJson()) {
+            return redirect()
+                ->route('admin.penimbangan.index')
+                ->with('success', 'Data penimbangan berhasil dihapus.');
+        }
 
         return response()->json([
             'success' => true,

@@ -7,23 +7,41 @@ use Illuminate\Http\Request;
 
 class JenisSampahController extends Controller
 {
-    // Menampilkan seluruh jenis sampah
-    public function index()
+    // Menampilkan halaman dan data jenis sampah
+    public function index(Request $request)
     {
         $jenisSampah = JenisSampah::orderBy('nama')->get();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Data jenis sampah berhasil diambil.',
-            'data' => $jenisSampah,
-        ]);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Data jenis sampah berhasil diambil.',
+                'data' => $jenisSampah,
+            ]);
+        }
+
+        $totalJenis = $jenisSampah->count();
+        $totalAktif = $jenisSampah->where('aktif', true)->count();
+        $totalNonaktif = $jenisSampah->where('aktif', false)->count();
+
+        return view('admin.jenis-sampah.index', compact(
+            'jenisSampah',
+            'totalJenis',
+            'totalAktif',
+            'totalNonaktif'
+        ));
     }
 
     // Menambahkan jenis sampah
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama' => ['required', 'string', 'max:255', 'unique:jenis_sampahs,nama'],
+            'nama' => [
+                'required',
+                'string',
+                'max:255',
+                'unique:jenis_sampahs,nama',
+            ],
             'harga_per_kg' => ['required', 'numeric', 'min:0'],
         ]);
 
@@ -32,6 +50,12 @@ class JenisSampahController extends Controller
             'harga_per_kg' => $validated['harga_per_kg'],
             'aktif' => true,
         ]);
+
+        if (!$request->expectsJson()) {
+            return redirect()
+                ->route('admin.jenis-sampah.index')
+                ->with('success', 'Jenis sampah berhasil ditambahkan.');
+        }
 
         return response()->json([
             'success' => true,
@@ -55,6 +79,12 @@ class JenisSampahController extends Controller
 
         $jenisSampah->update($validated);
 
+        if (!$request->expectsJson()) {
+            return redirect()
+                ->route('admin.jenis-sampah.index')
+                ->with('success', 'Jenis sampah berhasil diperbarui.');
+        }
+
         return response()->json([
             'success' => true,
             'message' => 'Jenis sampah berhasil diperbarui.',
@@ -63,11 +93,17 @@ class JenisSampahController extends Controller
     }
 
     // Mengaktifkan atau menonaktifkan jenis sampah
-    public function toggleStatus(JenisSampah $jenisSampah)
+    public function toggleStatus(Request $request, JenisSampah $jenisSampah)
     {
         $jenisSampah->update([
             'aktif' => !$jenisSampah->aktif,
         ]);
+
+        if (!$request->expectsJson()) {
+            return redirect()
+                ->route('admin.jenis-sampah.index')
+                ->with('success', 'Status jenis sampah berhasil diperbarui.');
+        }
 
         return response()->json([
             'success' => true,

@@ -2,12 +2,25 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\LaporanKegiatan;
+use App\Services\RekapBulananService;
 
 class DashboardPublikController extends Controller
 {
-    public function index()
+    public function index(RekapBulananService $rekapService)
     {
-        return view('dashboard-publik');
+        $bulan = now()->month;
+        $tahun = now()->year;
+
+        $rekap = $rekapService->getRekap($bulan, $tahun);
+
+        $jumlahLaporan = LaporanKegiatan::count();
+
+        return view('dashboard-publik', compact(
+            'rekap',
+            'jumlahLaporan',
+            'bulan',
+            'tahun'
+        ));
     }
 }
