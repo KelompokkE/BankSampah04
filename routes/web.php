@@ -8,6 +8,7 @@ use App\Http\Controllers\JenisSampahController;
 use App\Http\Controllers\PenimbanganController;
 use App\Http\Controllers\NasabahController;
 use App\Http\Controllers\PengumpulanController;
+use App\Http\Controllers\PenyaluranController;  
 
 // Dashboard publik
 Route::get('/', [DashboardPublikController::class, 'index'])
@@ -86,5 +87,18 @@ Route::post('/admin/pengumpulan', [PengumpulanController::class, 'store'])
     // Riwayat pengumpulan per nasabah
 Route::get('/admin/nasabah/{nasabah}/riwayat', [PengumpulanController::class, 'riwayatNasabah'])
     ->name('admin.nasabah.riwayat');
+
+        // Pengelolaan data penyaluran hasil
+    Route::get('/admin/penyaluran', [PenyaluranController::class, 'index'])
+        ->name('admin.penyaluran.index');
+
+    Route::post('/admin/penyaluran', [PenyaluranController::class, 'store'])
+        ->name('admin.penyaluran.store');
+
+    Route::put('/admin/penyaluran/{penyaluran}', [PenyaluranController::class, 'update'])
+        ->name('admin.penyaluran.update');
+
+    Route::delete('/admin/penyaluran/{penyaluran}', [PenyaluranController::class, 'destroy'])
+        ->name('admin.penyaluran.destroy');
 
 });
