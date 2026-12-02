@@ -9,6 +9,7 @@ use App\Http\Controllers\PenimbanganController;
 use App\Http\Controllers\NasabahController;
 use App\Http\Controllers\PengumpulanController;
 use App\Http\Controllers\LaporanKegiatanController;
+use App\Http\Controllers\RekapBulananController;
 
 // Dashboard publik
 Route::get('/', [DashboardPublikController::class, 'index'])
@@ -110,6 +111,10 @@ Route::get('/admin/nasabah/{nasabah}/riwayat', [PengumpulanController::class, 'r
 
     Route::delete('/admin/laporan-kegiatan/{id}', [LaporanKegiatanController::class, 'destroy'])
         ->name('admin.laporan-kegiatan.destroy');
+
+        // Rekap bulanan
+    Route::get('/admin/rekap-bulanan', [RekapBulananController::class, 'index'])
+        ->name('admin.rekap-bulanan.index');
 
 
 });
