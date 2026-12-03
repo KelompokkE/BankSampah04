@@ -76,12 +76,18 @@ Route::middleware('auth')->group(function () {
     Route::delete('/admin/nasabah/{nasabah}', [NasabahController::class, 'destroy'])
         ->name('admin.nasabah.destroy');
 
-    // Pengumpulan
+        // Pengumpulan
     Route::get('/admin/pengumpulan', [PengumpulanController::class, 'index'])
         ->name('admin.pengumpulan.index');
 
     Route::post('/admin/pengumpulan', [PengumpulanController::class, 'store'])
         ->name('admin.pengumpulan.store');
+
+    Route::put('/admin/pengumpulan/{pengumpulan}', [PengumpulanController::class, 'update'])
+        ->name('admin.pengumpulan.update');
+
+    Route::delete('/admin/pengumpulan/{pengumpulan}', [PengumpulanController::class, 'destroy'])
+        ->name('admin.pengumpulan.destroy');
 
     Route::get('/admin/nasabah/{nasabah}/riwayat', [PengumpulanController::class, 'riwayatNasabah'])
         ->name('admin.nasabah.riwayat');

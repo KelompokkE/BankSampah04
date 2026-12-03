@@ -7,19 +7,21 @@ use Illuminate\Http\Request;
 
 class NasabahController extends Controller
 {
-    // Menampilkan seluruh data nasabah
-    public function index()
+    public function index(Request $request)
     {
         $nasabah = Nasabah::orderBy('nama')->get();
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Data nasabah berhasil diambil.',
-            'data' => $nasabah,
-        ]);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Data nasabah berhasil diambil.',
+                'data' => $nasabah,
+            ]);
+        }
+
+        return view('admin.nasabah.index');
     }
 
-    // Menambahkan data nasabah
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -39,8 +41,6 @@ class NasabahController extends Controller
         ], 201);
     }
 
-    
-    // Mengubah data nasabah
     public function update(Request $request, Nasabah $nasabah)
     {
         $validated = $request->validate([
@@ -65,24 +65,20 @@ class NasabahController extends Controller
         ]);
     }
 
-    // Menghapus data nasabah
-public function destroy(Nasabah $nasabah)
-{
-    // Periksa apakah nasabah memiliki riwayat pengumpulan
-    if ($nasabah->pengumpulans()->exists()) {
+    public function destroy(Nasabah $nasabah)
+    {
+        if ($nasabah->pengumpulans()->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Nasabah tidak dapat dihapus karena sudah memiliki riwayat pengumpulan.',
+            ], 422);
+        }
+
+        $nasabah->delete();
+
         return response()->json([
-            'success' => false,
-            'message' => 'Nasabah tidak dapat dihapus karena sudah memiliki riwayat pengumpulan.',
-        ], 422);
+            'success' => true,
+            'message' => 'Data nasabah berhasil dihapus.',
+        ]);
     }
-
-    $nasabah->delete();
-
-    return response()->json([
-        'success' => true,
-        'message' => 'Data nasabah berhasil dihapus.',
-    ]);
-}
-
-
 }

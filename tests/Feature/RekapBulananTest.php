@@ -7,6 +7,7 @@ use App\Models\Nasabah;
 use App\Models\JenisSampah;
 use App\Models\Pengumpulan;
 use App\Models\Penimbangan;
+use App\Models\Penyaluran;
 use App\Services\RekapBulananService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -91,41 +92,61 @@ class RekapBulananTest extends TestCase
             'total' => 200000,
         ]);
 
-        // Menjalankan perhitungan rekap November 2026
+        // Penyaluran pada November 2026
+        Penyaluran::create([
+            'tanggal_penyaluran' => '2026-11-12',
+            'nama_penerima' => 'Ibu Siti',
+            'kategori' => 'Janda',
+            'jumlah' => 100000,
+        ]);
+
+        Penyaluran::create([
+            'tanggal_penyaluran' => '2026-11-18',
+            'nama_penerima' => 'Bapak Ahmad',
+            'kategori' => 'Dhuafa',
+            'jumlah' => 50000,
+        ]);
+
+        Penyaluran::create([
+            'tanggal_penyaluran' => '2026-11-25',
+            'nama_penerima' => 'Ibu Siti',
+            'kategori' => 'Janda',
+            'jumlah' => 25000,
+        ]);
+
+        // Penyaluran bulan Oktober tidak boleh ikut dihitung
+        Penyaluran::create([
+            'tanggal_penyaluran' => '2026-10-20',
+            'nama_penerima' => 'Bapak Budi',
+            'kategori' => 'Dhuafa',
+            'jumlah' => 200000,
+        ]);
+
+        // Menjalankan perhitungan rekap setelah semua data dibuat
         $rekap = app(RekapBulananService::class)
             ->getRekap(11, 2026);
 
         // Memeriksa hasil pengumpulan
-        $this->assertEquals(
-            1,
-            $rekap['pengumpulan']['jumlah_transaksi']
-        );
-
-        $this->assertEquals(
-            8,
-            $rekap['pengumpulan']['total_berat']
-        );
+        $this->assertEquals(1, $rekap['pengumpulan']['jumlah_transaksi']);
+        $this->assertEquals(8, $rekap['pengumpulan']['total_berat']);
 
         // Memeriksa hasil penimbangan
+        $this->assertEquals(2, $rekap['penimbangan']['jumlah_transaksi']);
+        $this->assertEquals(9, $rekap['penimbangan']['total_berat']);
+        $this->assertEquals(24000, $rekap['penimbangan']['total_nilai']);
+
+        $this->assertEquals(3, $rekap['penyaluran']['jumlah_transaksi']);
+        $this->assertEquals(2, $rekap['penyaluran']['jumlah_penerima']);
+        $this->assertEquals(175000, $rekap['penyaluran']['total_dana']);
+
         $this->assertEquals(
-            2,
-            $rekap['penimbangan']['jumlah_transaksi']
+            125000,
+            $rekap['penyaluran']['rincian']->firstWhere('kategori', 'Janda')->total_dana
         );
 
         $this->assertEquals(
-            9,
-            $rekap['penimbangan']['total_berat']
-        );
-
-        $this->assertEquals(
-            24000,
-            $rekap['penimbangan']['total_nilai']
-        );
-
-        // Penyaluran belum diintegrasikan
-        $this->assertEquals(
-            0,
-            $rekap['penyaluran']['total_berat']
+            50000,
+            $rekap['penyaluran']['rincian']->firstWhere('kategori', 'Dhuafa')->total_dana
         );
     }
 }

@@ -1,341 +1,97 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Laporan Kegiatan</title>
+@extends('admin.laporan-kegiatan.layout')
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', sans-serif;
-        }
+@section('title', 'Edit Laporan')
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 30px 15px;
-            color: white;
-            background: linear-gradient(135deg, #456b5c, #172b27, #5d7565);
-        }
+@section('content')
+<header class="laporan-topbar">
+    <div>
+        <span class="laporan-breadcrumb">Dashboard / Laporan Kegiatan / Edit</span>
+        <h1>Edit Laporan</h1>
+        <p>Perbarui informasi dan dokumentasi kegiatan yang sudah tersimpan.</p>
+    </div>
+    <div class="laporan-admin"><div class="laporan-admin-icon">♙</div><div><strong>Administrator</strong><span>Pengelola Bank Sampah</span></div></div>
+</header>
 
-        .container {
-            width: 100%;
-            max-width: 850px;
-            padding: 35px 40px;
-            border-radius: 30px;
-            background: rgba(28, 34, 34, .88);
-            border: 1px solid rgba(255,255,255,.15);
-            backdrop-filter: blur(15px);
-            box-shadow: 0 15px 45px rgba(0,0,0,.3);
-        }
+<section class="laporan-form-hero" data-laporan-reveal>
+    <div><span class="laporan-eyebrow">PEMBARUAN ARSIP</span><h2>Perbarui Informasi<br>Kegiatan</h2><p>Pastikan data laporan tetap lengkap dan sesuai dengan kegiatan yang telah dilaksanakan.</p></div>
+    <div class="laporan-form-hero-icon">✎</div>
+</section>
 
-        h1 {
-            text-align: center;
-            margin-bottom: 25px;
-        }
+@if($errors->any())
+    <div class="laporan-alert error"><strong>Data belum dapat diperbarui:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+@endif
 
-        .line {
-            height: 1px;
-            background: rgba(255,255,255,.3);
-            margin-bottom: 25px;
-        }
+<form action="{{ route('admin.laporan-kegiatan.update', $laporan->id) }}" method="POST" enctype="multipart/form-data" class="laporan-form-panel" data-laporan-reveal>
+    @csrf
+    @method('PUT')
 
-        .row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
+    <div class="laporan-panel-heading"><div><span class="laporan-section-label">INFORMASI UTAMA</span><h2>Detail Kegiatan</h2><p>Ubah data yang diperlukan, lalu simpan perubahan.</p></div></div>
 
-        .group {
-            margin-bottom: 22px;
-        }
-
-        label {
-            display: block;
-            text-align: center;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 13px 15px;
-            color: white;
-            background: rgba(0,0,0,.6);
-            border: 1px solid rgba(255,255,255,.15);
-            border-radius: 20px;
-            outline: none;
-        }
-
-        select option {
-            color: white;
-            background: #202525;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            border-color: #35c47d;
-        }
-
-        textarea {
-            min-height: 140px;
-            resize: vertical;
-            line-height: 1.6;
-        }
-
-        input[type="date"]::-webkit-calendar-picker-indicator {
-            filter: invert(1);
-        }
-
-        .counter {
-            text-align: right;
-            font-size: 12px;
-            margin-top: 5px;
-            color: #ddd;
-        }
-
-        .photo-preview {
-            display: block;
-            max-width: 250px;
-            max-height: 180px;
-            object-fit: cover;
-            margin: 10px auto;
-            border-radius: 15px;
-        }
-
-        .error {
-            color: #ffaaaa;
-            font-size: 12px;
-            margin-top: 6px;
-        }
-
-        .validation {
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 12px;
-            background: rgba(180,30,30,.35);
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 25px;
-        }
-
-        .btn {
-            padding: 12px 25px;
-            border: none;
-            border-radius: 25px;
-            color: white;
-            text-decoration: none;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .back {
-            background: #58645e;
-        }
-
-        .save {
-            background: linear-gradient(90deg, #087b55, #32c34f);
-        }
-
-        @media(max-width: 650px) {
-            .container {
-                padding: 25px 20px;
-            }
-
-            .row {
-                grid-template-columns: 1fr;
-                gap: 0;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>Edit Laporan Mingguan</h1>
-    <div class="line"></div>
-
-    @if($errors->any())
-        <div class="validation">
-            <strong>Periksa kembali data:</strong>
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
+    <div class="laporan-form-grid">
+        <label class="laporan-field"><span>Bulan <b>*</b></span>
+            <select name="bulan" required>
+                @foreach(range(1, 12) as $bulan)
+                    <option value="{{ $bulan }}" @selected(old('bulan', $laporan->bulan) == $bulan)>{{ \Carbon\Carbon::create()->month($bulan)->translatedFormat('F') }}</option>
                 @endforeach
-            </ul>
+            </select>
+            @error('bulan')<small class="laporan-error">{{ $message }}</small>@enderror
+        </label>
+        <label class="laporan-field"><span>Tahun <b>*</b></span>
+            <input type="number" name="tahun" min="2020" max="2100" value="{{ old('tahun', $laporan->tahun) }}" required>
+            @error('tahun')<small class="laporan-error">{{ $message }}</small>@enderror
+        </label>
+        <label class="laporan-field"><span>Minggu ke- <b>*</b></span>
+            <select name="minggu" required>
+                @foreach(range(1, 5) as $minggu)
+                    <option value="{{ $minggu }}" @selected(old('minggu', $laporan->minggu) == $minggu)>Minggu ke-{{ $minggu }}</option>
+                @endforeach
+            </select>
+            @error('minggu')<small class="laporan-error">{{ $message }}</small>@enderror
+        </label>
+        <label class="laporan-field"><span>Tanggal kegiatan <b>*</b></span>
+            <input type="date" name="tanggal" value="{{ old('tanggal', $laporan->tanggal->format('Y-m-d')) }}" required>
+            @error('tanggal')<small class="laporan-error">{{ $message }}</small>@enderror
+        </label>
+    </div>
+
+    <div class="laporan-form-divider"></div>
+
+    <label class="laporan-field"><span>Deskripsi kegiatan <b>*</b></span>
+        <textarea name="deskripsi" id="laporanDeskripsi" maxlength="500" rows="6" required>{{ old('deskripsi', $laporan->deskripsi) }}</textarea>
+        <div class="laporan-char-count"><span id="laporanCharCount">0</span>/500 karakter</div>
+        @error('deskripsi')<small class="laporan-error">{{ $message }}</small>@enderror
+    </label>
+
+    <div class="laporan-form-divider"></div>
+
+    <div class="laporan-field">
+        <span>Dokumentasi saat ini</span>
+        @if($laporan->foto)
+            <div class="laporan-current-photo"><img src="{{ asset('storage/' . $laporan->foto) }}" alt="Dokumentasi saat ini"></div>
+        @else
+            <div class="laporan-current-empty">▧ Belum ada dokumentasi pada laporan ini.</div>
+        @endif
+    </div>
+
+    <div class="laporan-field laporan-upload-field">
+        <span>Ganti foto dokumentasi <small>(Opsional)</small></span>
+        <label class="laporan-upload" for="laporanFoto" id="laporanDropzone">
+            <input type="file" name="foto" id="laporanFoto" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+            <div class="laporan-upload-icon">⇧</div>
+            <strong>Klik untuk memilih foto baru atau seret ke sini</strong>
+            <small>Format JPG atau PNG, ukuran maksimal 5 MB. Kosongkan jika tidak ingin mengganti.</small>
+        </label>
+        <div class="laporan-preview-wrap" id="laporanPreviewWrap" hidden>
+            <img id="laporanPreview" alt="Pratinjau foto baru">
+            <div><strong id="laporanFileName"></strong><small id="laporanFileSize"></small></div>
+            <button type="button" id="laporanRemovePhoto" class="laporan-remove-photo">Batalkan foto baru</button>
         </div>
-    @endif
+        @error('foto')<small class="laporan-error">{{ $message }}</small>@enderror
+    </div>
 
-    <form action="{{ route('admin.laporan-kegiatan.update', $laporan->id) }}"
-          method="POST"
-          enctype="multipart/form-data">
-
-        @csrf
-        @method('PUT')
-
-        <div class="row">
-
-            <div class="group">
-                <label for="bulan">Periode</label>
-
-                <select name="bulan" id="bulan" required>
-                    @foreach(range(1, 12) as $bulan)
-                        <option value="{{ $bulan }}"
-                            @selected(old('bulan', $laporan->bulan) == $bulan)>
-                            {{ \Carbon\Carbon::create()->month($bulan)->translatedFormat('F') }}
-                        </option>
-                    @endforeach
-                </select>
-
-                <input type="number"
-                       name="tahun"
-                       value="{{ old('tahun', $laporan->tahun) }}"
-                       min="2020"
-                       max="2100"
-                       style="margin-top:8px;"
-                       required>
-            </div>
-
-            <div class="group">
-                <label for="minggu">Minggu</label>
-
-                <select name="minggu" id="minggu" required>
-                    @foreach(range(1, 5) as $minggu)
-                        <option value="{{ $minggu }}"
-                            @selected(old('minggu', $laporan->minggu) == $minggu)>
-                            Minggu ke-{{ $minggu }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div class="group">
-                <label for="tanggal">Tanggal</label>
-
-                <input type="date"
-                       name="tanggal"
-                       id="tanggal"
-                       value="{{ old('tanggal', $laporan->tanggal->format('Y-m-d')) }}"
-                       required>
-            </div>
-
-        </div>
-
-        <div class="line"></div>
-
-        <div class="group">
-            <label for="deskripsi">Deskripsi Kegiatan</label>
-
-            <textarea name="deskripsi"
-                      id="deskripsi"
-                      maxlength="500"
-                      required>{{ old('deskripsi', $laporan->deskripsi) }}</textarea>
-
-            <div class="counter">
-                <span id="char-count">0</span>/500
-            </div>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="group">
-            <label>Dokumentasi Saat Ini</label>
-
-            @if($laporan->foto)
-                <img
-                    src="{{ asset('storage/' . $laporan->foto) }}"
-                    class="photo-preview"
-                    alt="Foto dokumentasi saat ini">
-            @else
-                <p style="text-align:center;color:#ccc;">
-                    Belum ada foto dokumentasi.
-                </p>
-            @endif
-        </div>
-
-        <div class="group">
-            <label for="foto">Ganti Foto Dokumentasi (Opsional)</label>
-
-            <input type="file"
-                   name="foto"
-                   id="foto"
-                   accept=".jpg,.jpeg,.png">
-
-            <img id="preview"
-                 class="photo-preview"
-                 style="display:none;"
-                 alt="Preview foto baru">
-
-            <small style="display:block;text-align:center;color:#bbb;margin-top:8px;">
-                Format JPG/PNG, maksimal 5 MB
-            </small>
-        </div>
-
-        <div class="buttons">
-
-            <a href="{{ route('admin.laporan-kegiatan.show', $laporan->id) }}"
-               class="btn back">
-                Kembali
-            </a>
-
-            <button type="submit" class="btn save">
-                Simpan Perubahan
-            </button>
-
-        </div>
-
-    </form>
-
-</div>
-
-<script>
-    const deskripsi = document.getElementById('deskripsi');
-    const count = document.getElementById('char-count');
-
-    function updateCounter() {
-        count.textContent = deskripsi.value.length;
-    }
-
-    deskripsi.addEventListener('input', updateCounter);
-    updateCounter();
-
-    const foto = document.getElementById('foto');
-    const preview = document.getElementById('preview');
-
-    foto.addEventListener('change', function () {
-        const file = this.files[0];
-
-        if (!file) return;
-
-        if (!['image/jpeg', 'image/png'].includes(file.type)) {
-            alert('Format foto harus JPG atau PNG.');
-            this.value = '';
-            preview.style.display = 'none';
-            return;
-        }
-
-        if (file.size > 5 * 1024 * 1024) {
-            alert('Ukuran foto maksimal 5 MB.');
-            this.value = '';
-            preview.style.display = 'none';
-            return;
-        }
-
-        preview.src = URL.createObjectURL(file);
-        preview.style.display = 'block';
-    });
-</script>
-
-</body>
-</html>
+    <div class="laporan-form-actions">
+        <a href="{{ route('admin.laporan-kegiatan.show', $laporan->id) }}" class="laporan-secondary-btn">← Kembali</a>
+        <button type="submit" class="laporan-primary-btn">✓ Simpan Perubahan</button>
+    </div>
+</form>
+@endsection

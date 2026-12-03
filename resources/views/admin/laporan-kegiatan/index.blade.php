@@ -1,425 +1,153 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laporan Kegiatan - Bank Sampah RW 04</title>
+@extends('admin.laporan-kegiatan.layout')
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-        }
+@section('title', 'Laporan Kegiatan')
 
-        body {
-            min-height: 100vh;
-            color: white;
-            background:
-                linear-gradient(rgba(10, 25, 24, .65), rgba(10, 25, 24, .75)),
-                linear-gradient(135deg, #244c42, #172c29, #426b59);
-            background-attachment: fixed;
-        }
+@section('content')
+<header class="laporan-topbar">
+    <div>
+        <span class="laporan-breadcrumb">Dashboard / Aktivitas / Laporan Kegiatan</span>
+        <h1>Laporan Kegiatan</h1>
+        <p>Dokumentasikan dan pantau kegiatan Bank Sampah RW 04 secara berkala.</p>
+    </div>
+    <div class="laporan-admin">
+        <div class="laporan-admin-icon">♙</div>
+        <div><strong>Administrator</strong><span>Pengelola Bank Sampah</span></div>
+    </div>
+</header>
 
-        .sidebar {
-            position: fixed;
-            top: 15px;
-            left: 15px;
-            bottom: 15px;
-            width: 75px;
-            padding: 15px 8px;
-            background: rgba(255,255,255,.9);
-            border-radius: 18px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-            z-index: 10;
-        }
-
-        .logo {
-            color: #087b55;
-            font-size: 23px;
-            font-weight: 800;
-        }
-
-        .menu {
-            width: 48px;
-            padding: 12px 3px;
-            border-radius: 13px;
-            text-decoration: none;
-            text-align: center;
-            color: #164b3d;
-            font-size: 11px;
-            transition: .2s;
-        }
-
-        .menu span {
-            display: block;
-            font-size: 20px;
-            margin-bottom: 5px;
-        }
-
-        .menu.active,
-        .menu:hover {
-            background: #075b49;
-            color: white;
-        }
-
-        .main {
-            margin-left: 100px;
-            padding: 45px 5%;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .header h1 {
-            font-size: clamp(30px, 4vw, 46px);
-            margin-bottom: 15px;
-        }
-
-        .header p {
-            font-size: 17px;
-            color: #e0e9e5;
-            max-width: 500px;
-            margin: auto;
-            line-height: 1.6;
-        }
-
-        .add-button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 11px 25px;
-            border-radius: 30px;
-            color: white;
-            background: linear-gradient(90deg, #087b55, #31bd75);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .filter {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 35px 0 50px;
-        }
-
-        .filter select,
-        .filter input {
-            min-width: 175px;
-            padding: 13px 18px;
-            border: 2px solid white;
-            border-radius: 30px;
-            background: rgba(0,0,0,.65);
-            color: white;
-            outline: none;
-        }
-
-        .filter input::placeholder {
-            color: #ddd;
-        }
-
-        .filter button {
-            padding: 12px 23px;
-            border: 2px solid white;
-            border-radius: 30px;
-            color: white;
-            background: #087b55;
-            cursor: pointer;
-        }
-
-        .success {
-            max-width: 1000px;
-            margin: 0 auto 20px;
-            padding: 13px 18px;
-            border-radius: 10px;
-            background: rgba(22, 163, 74, .85);
-        }
-
-        .report-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
-        }
-
-        .report-card {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 15px;
-            min-height: 160px;
-            border: 1px solid rgba(255,255,255,.2);
-            border-radius: 18px;
-            background: rgba(25, 35, 32, .76);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 8px 25px rgba(0,0,0,.2);
-        }
-
-        .report-image {
-            width: 145px;
-            height: 115px;
-            flex-shrink: 0;
-            border-radius: 13px;
-            object-fit: cover;
-            background: #52655c;
-        }
-
-        .image-placeholder {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 36px;
-        }
-
-        .report-content {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .report-content h3 {
-            font-size: 17px;
-            margin-bottom: 12px;
-        }
-
-        .meta {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            color: #83e9b2;
-            font-size: 12px;
-            margin-bottom: 10px;
-        }
-
-        .report-content p {
-            color: #e0e0e0;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .detail-button {
-            position: absolute;
-            top: -12px;
-            right: 10px;
-            padding: 8px 20px;
-            border-radius: 25px;
-            background: linear-gradient(90deg, #087b55, #52d68c);
-            color: white;
-            text-decoration: none;
-            font-size: 13px;
-        }
-
-        .empty {
-            grid-column: 1 / -1;
-            padding: 45px 20px;
-            text-align: center;
-            background: rgba(255,255,255,.1);
-            border-radius: 15px;
-        }
-
-        .pagination {
-            margin-top: 30px;
-            display: flex;
-            justify-content: center;
-        }
-
-        @media(max-width: 850px) {
-            .report-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media(max-width: 600px) {
-            .sidebar {
-                width: 58px;
-                left: 7px;
-                top: 7px;
-                bottom: 7px;
-            }
-
-            .menu {
-                width: 42px;
-                font-size: 9px;
-            }
-
-            .main {
-                margin-left: 70px;
-                padding: 30px 15px;
-            }
-
-            .report-card {
-                flex-direction: column;
-                align-items: stretch;
-            }
-
-            .report-image {
-                width: 100%;
-                height: 180px;
-            }
-
-            .filter {
-                flex-direction: column;
-            }
-
-            .filter select,
-            .filter input,
-            .filter button {
-                width: 100%;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <aside class="sidebar">
-        <div class="logo">EV</div>
-
-        <a href="{{ route('admin.dashboard') }}" class="menu">
-            <span>⌂</span>Home
+<section class="laporan-hero" data-laporan-reveal>
+    <div class="laporan-hero-content">
+        <span class="laporan-eyebrow">DOKUMENTASI KEGIATAN</span>
+        <h2>Catat Kegiatan,<br>Bangun Lingkungan Lebih Baik</h2>
+        <p>Simpan cerita, aktivitas, dan dokumentasi setiap kegiatan agar perkembangan Bank Sampah RW 04 tercatat dengan rapi.</p>
+        <a href="{{ route('admin.laporan-kegiatan.create') }}" class="laporan-primary-btn">
+            <span>＋</span> Tambah Laporan
         </a>
+    </div>
+    <div class="laporan-hero-art" aria-hidden="true">
+        <div class="laporan-art-circle">▤</div>
+        <span>ACTIVITY REPORT</span>
+    </div>
+</section>
 
-        <a href="{{ route('admin.laporan-kegiatan.index') }}" class="menu active">
-            <span>▣</span>Reports
-        </a>
+@if(session('success'))
+    <div class="laporan-alert success" data-laporan-reveal>✓ {{ session('success') }}</div>
+@endif
 
-        <a href="#" class="menu">
-            <span>▤</span>Recap
-        </a>
+@if($errors->any())
+    <div class="laporan-alert error" data-laporan-reveal>
+        <strong>Periksa kembali data yang dimasukkan.</strong>
+        <ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
+    </div>
+@endif
 
-        <a href="#" class="menu">
-            <span>◉</span>Payout
-        </a>
-    </aside>
+<section class="laporan-stats">
+    <article class="laporan-stat" data-laporan-reveal>
+        <div class="laporan-stat-icon green">▤</div>
+        <div><span>Total Laporan</span><strong>{{ $laporans->total() }}</strong><small>Seluruh laporan tersimpan</small></div>
+    </article>
+    <article class="laporan-stat" data-laporan-reveal>
+        <div class="laporan-stat-icon light">▣</div>
+        <div><span>Ditampilkan</span><strong>{{ $laporans->count() }}</strong><small>Laporan pada halaman ini</small></div>
+    </article>
+    <article class="laporan-stat" data-laporan-reveal>
+        <div class="laporan-stat-icon soft">◷</div>
+        <div><span>Periode</span><strong>{{ request('bulan') ? \Carbon\Carbon::create()->month((int) request('bulan'))->translatedFormat('M') : 'Semua' }}</strong><small>{{ request('tahun') ?: 'Semua tahun' }}</small></div>
+    </article>
+</section>
 
-    <main class="main">
+<section class="laporan-panel" data-laporan-reveal>
+    <div class="laporan-panel-heading">
+        <div>
+            <span class="laporan-section-label">ARSIP KEGIATAN</span>
+            <h2>Daftar Laporan Mingguan</h2>
+            <p>Gunakan filter untuk menemukan laporan berdasarkan periode.</p>
+        </div>
+        <a href="{{ route('admin.laporan-kegiatan.create') }}" class="laporan-primary-btn laporan-add-small">＋ Buat Laporan</a>
+    </div>
 
-        <header class="header">
-            <h1>Laporan Kegiatan</h1>
-            <p>
-                Berikut adalah laporan kegiatan Bank Sampah
-                RW 04 Cikokol dalam beberapa periode.
-            </p>
-
-            <a href="{{ route('admin.laporan-kegiatan.create') }}"
-               class="add-button">
-                + Tambahkan Laporan
-            </a>
-        </header>
-
-        @if(session('success'))
-            <div class="success">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        <form action="{{ route('admin.laporan-kegiatan.index') }}"
-              method="GET"
-              class="filter">
-
+    <form action="{{ route('admin.laporan-kegiatan.index') }}" method="GET" class="laporan-filter">
+        <label class="laporan-field">
+            <span>Bulan</span>
             <select name="bulan">
-                <option value="">Semua Periode</option>
+                <option value="">Semua Bulan</option>
                 @foreach(range(1, 12) as $bulan)
-                    <option value="{{ $bulan }}"
-                        @selected(request('bulan') == $bulan)>
+                    <option value="{{ $bulan }}" @selected(request('bulan') == $bulan)>
                         {{ \Carbon\Carbon::create()->month($bulan)->translatedFormat('F') }}
                     </option>
                 @endforeach
             </select>
-
+        </label>
+        <label class="laporan-field">
+            <span>Minggu</span>
             <select name="minggu">
                 <option value="">Semua Minggu</option>
                 @foreach(range(1, 5) as $minggu)
-                    <option value="{{ $minggu }}"
-                        @selected(request('minggu') == $minggu)>
-                        Minggu ke-{{ $minggu }}
-                    </option>
+                    <option value="{{ $minggu }}" @selected(request('minggu') == $minggu)>Minggu ke-{{ $minggu }}</option>
                 @endforeach
             </select>
-
-            <input type="number"
-                   name="tahun"
-                   placeholder="Tahun"
-                   value="{{ request('tahun') }}">
-
-            <input type="text"
-                   name="cari"
-                   placeholder="Cari laporan..."
-                   value="{{ request('cari') }}">
-
-            <button type="submit">Cari</button>
-        </form>
-
-        <section class="report-grid">
-
-            @forelse($laporans as $laporan)
-
-                <article class="report-card">
-
-                    @if($laporan->foto)
-                        <img
-                            src="{{ asset('storage/' . $laporan->foto) }}"
-                            alt="Dokumentasi kegiatan"
-                            class="report-image">
-                    @else
-                        <div class="report-image image-placeholder">
-                            📷
-                        </div>
-                    @endif
-
-                    <div class="report-content">
-
-                        <h3>Laporan Minggu {{ $laporan->minggu }}</h3>
-
-                        <div class="meta">
-                            <span>
-                                ◷ {{ \Carbon\Carbon::create()->month($laporan->bulan)->translatedFormat('F') }}
-                                {{ $laporan->tahun }}
-                            </span>
-
-                            <span>
-                                Minggu ke-{{ $laporan->minggu }}
-                            </span>
-
-                            <span>
-                                {{ $laporan->tanggal->format('d M Y') }}
-                            </span>
-                        </div>
-
-                        <p>
-                            {{ \Illuminate\Support\Str::limit($laporan->deskripsi, 110) }}
-                        </p>
-
-                    </div>
-
-                    <a href="{{ route('admin.laporan-kegiatan.show', $laporan->id) }}"
-                       class="detail-button">
-                        Details →
-                    </a>
-
-                </article>
-
-            @empty
-
-                <div class="empty">
-                    <h3>Belum Ada Laporan Kegiatan</h3>
-                    <p>Silakan tambahkan laporan kegiatan pertama.</p>
-                </div>
-
-            @endforelse
-
-        </section>
-
-        <div class="pagination">
-            {{ $laporans->links() }}
+        </label>
+        <label class="laporan-field">
+            <span>Tahun</span>
+            <input type="number" name="tahun" min="2020" max="2100" placeholder="Contoh: 2026" value="{{ request('tahun') }}">
+        </label>
+        <label class="laporan-field laporan-search-field">
+            <span>Cari deskripsi</span>
+            <input type="search" name="cari" placeholder="Cari laporan kegiatan..." value="{{ request('cari') }}">
+        </label>
+        <div class="laporan-filter-actions">
+            <button type="submit" class="laporan-primary-btn">⌕ Cari</button>
+            <a href="{{ route('admin.laporan-kegiatan.index') }}" class="laporan-secondary-btn">Reset</a>
         </div>
+    </form>
 
-    </main>
+    <div class="laporan-result-line">
+        <span>Menampilkan <strong>{{ $laporans->firstItem() ?? 0 }}–{{ $laporans->lastItem() ?? 0 }}</strong> dari <strong>{{ $laporans->total() }}</strong> laporan</span>
+    </div>
 
-</body>
-</html>
+    <div class="laporan-grid">
+        @forelse($laporans as $laporan)
+            <article class="laporan-card" data-laporan-reveal>
+                <a class="laporan-card-image" href="{{ route('admin.laporan-kegiatan.show', $laporan->id) }}">
+                    @if($laporan->foto)
+                        <img src="{{ asset('storage/' . $laporan->foto) }}" alt="Dokumentasi kegiatan" loading="lazy">
+                    @else
+                        <div class="laporan-no-image"><span>▧</span><small>Belum ada dokumentasi</small></div>
+                    @endif
+                    <span class="laporan-week-tag">Minggu {{ $laporan->minggu }}</span>
+                </a>
+                <div class="laporan-card-body">
+                    <div class="laporan-card-meta">
+                        <span>◷ {{ \Carbon\Carbon::create()->month($laporan->bulan)->translatedFormat('F') }} {{ $laporan->tahun }}</span>
+                        <span>{{ $laporan->tanggal->format('d M Y') }}</span>
+                    </div>
+                    <h3>Laporan Minggu ke-{{ $laporan->minggu }}</h3>
+                    <p>{{ \Illuminate\Support\Str::limit($laporan->deskripsi, 145) }}</p>
+                    <div class="laporan-card-actions">
+                        <a href="{{ route('admin.laporan-kegiatan.show', $laporan->id) }}" class="laporan-detail-link">Lihat Detail <span>→</span></a>
+                        <a href="{{ route('admin.laporan-kegiatan.edit', $laporan->id) }}" class="laporan-edit-link">Edit</a>
+                    </div>
+                </div>
+            </article>
+        @empty
+            <div class="laporan-empty">
+                <div>▤</div>
+                <h3>Belum Ada Laporan Kegiatan</h3>
+                <p>Belum ada laporan yang sesuai dengan pencarian atau filter ini.</p>
+                <a href="{{ route('admin.laporan-kegiatan.create') }}" class="laporan-primary-btn">＋ Tambah Laporan</a>
+            </div>
+        @endforelse
+    </div>
+
+    @if($laporans->hasPages())
+        <div class="laporan-pagination">{{ $laporans->links() }}</div>
+    @endif
+</section>
+
+<section class="laporan-info" data-laporan-reveal>
+    <div class="laporan-info-icon">ⓘ</div>
+    <div><strong>Informasi pengelolaan laporan</strong>
+        <p>Setiap laporan mencatat periode bulan, tahun, minggu, tanggal kegiatan, deskripsi, dan dokumentasi foto opsional. Satu laporan hanya dapat dibuat untuk setiap minggu dalam bulan dan tahun yang sama.</p>
+    </div>
+</section>
+@endsection

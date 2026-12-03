@@ -1,0 +1,861 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #082c1d;
+            color: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* SIDEBAR - KONSEP SAMA DENGAN DASHBOARD PUBLIK */
+        .sidebar {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            width: 70px;
+            height: calc(100vh - 24px);
+            background: white;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 13px 5px;
+            gap: 13px;
+            z-index: 100;
+            box-shadow: 0 5px 20px #0003;
+        }
+
+        .logo {
+            font-size: 17px;
+            font-weight: bold;
+            color: #16834a;
+            margin-bottom: 12px;
+        }
+
+        .menu-item {
+            width: 54px;
+            min-height: 48px;
+            border-radius: 12px;
+            color: #245c49;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 9px;
+            font-weight: bold;
+            transition: .2s;
+            text-align: center;
+        }
+
+        .menu-item span {
+            font-size: 20px;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: #126b45;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logout-icon {
+            border: none;
+            background: #fff0ed;
+            color: #c34b3e;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        .logout-icon:hover {
+            background: #c34b3e;
+            color: white;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 340px;
+            padding: 55px 35px 65px 110px;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, #071b13ed, #071b1380),
+                url('/images/hero-bank-sampah.jpg') center/cover no-repeat,
+                linear-gradient(135deg, #315c43, #102e20);
+        }
+
+        .topbar {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .top-label {
+            background: white;
+            color: #245c49;
+            padding: 10px 17px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .top-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: white;
+            color: #174b34;
+            display: grid;
+            place-items: center;
+            font-size: 19px;
+        }
+
+        .hero-content {
+            max-width: 560px;
+            padding-top: 15px;
+        }
+
+        .hero-content .eyebrow {
+            color: #65e49c;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .hero-content h1 {
+            color: #65e49c;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .hero-content h2 {
+            font-size: 31px;
+            margin-bottom: 17px;
+        }
+
+        .hero-content p {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #e0eee5;
+            max-width: 460px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 22px;
+            background: white;
+            color: #164d36;
+            padding: 11px 25px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .hero-button:hover {
+            background: #b5e77d;
+        }
+
+        /* WAVE */
+        .wave {
+            height: 65px;
+            margin-top: -35px;
+            position: relative;
+            z-index: 2;
+            background: #082c1d;
+            border-top: 15px solid white;
+            border-radius: 50% 50% 0 0 / 65% 65% 0 0;
+            transform: scaleX(1.1);
+        }
+
+        /* CONTENT */
+        .content {
+            padding: 15px 5% 60px 110px;
+            background: linear-gradient(120deg, #0a422c, #061e14);
+            min-height: 400px;
+        }
+
+        .section-heading {
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #c7ded0;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* STATISTICS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: #03180f;
+            border: 1px solid #194d36;
+            border-radius: 17px;
+            padding: 20px 15px;
+            min-height: 145px;
+            box-shadow: 0 5px 15px #0003;
+        }
+
+        .stat-icon {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 11px;
+            color: #b9d4c3;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 23px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .stat-note {
+            font-size: 10px;
+            color: #76d69b;
+            margin-top: 9px;
+        }
+
+        .chart-line {
+            width: 100%;
+            height: 18px;
+            margin-top: 8px;
+        }
+
+        /* QUICK MENU */
+        .feature-section {
+            padding: 55px 6% 65px 110px;
+            background: #f5faf6;
+            color: #183e2d;
+        }
+
+        .feature-heading {
+            margin-bottom: 25px;
+        }
+
+        .feature-heading h2 {
+            font-size: 23px;
+            margin-bottom: 9px;
+            color: #164d36;
+        }
+
+        .feature-heading p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #687b6e;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e4eee6;
+            border-radius: 17px;
+            padding: 23px;
+            box-shadow: 0 4px 15px #0000000b;
+            transition: .2s;
+            display: block;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 22px #174b3418;
+            border-color: #a9d6b5;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: #e7f5e9;
+            color: #16834a;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            margin-bottom: 17px;
+        }
+
+        .feature-card h3 {
+            color: #126b45;
+            font-size: 15px;
+            margin-bottom: 9px;
+        }
+
+        .feature-card p {
+            color: #718075;
+            font-size: 12px;
+            line-height: 1.7;
+            min-height: 42px;
+        }
+
+        .feature-link {
+            display: inline-block;
+            margin-top: 17px;
+            color: #16834a;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .feature-card.disabled {
+            background: #f0f3f0;
+            border-style: dashed;
+            cursor: not-allowed;
+            opacity: .8;
+        }
+
+        .feature-card.disabled .feature-icon {
+            background: #e1e7e2;
+            color: #829087;
+        }
+
+        .feature-card.disabled h3 {
+            color: #687b6e;
+        }
+
+        .feature-card.disabled .feature-link {
+            color: #87938a;
+        }
+
+        /* INFORMATION */
+        .info-section {
+            padding: 48px 6% 55px 110px;
+            background: #eaf3ec;
+            color: #183e2d;
+        }
+
+        .info-box {
+            background: white;
+            border-radius: 17px;
+            padding: 25px;
+            border-left: 5px solid #16834a;
+        }
+
+        .info-box h3 {
+            color: #126b45;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .info-box p {
+            color: #65776b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #041b11;
+            color: #c7d8cd;
+            text-align: center;
+            padding: 24px;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 950px) {
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                top: auto;
+                bottom: 10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: calc(100% - 20px);
+                height: 67px;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 5px;
+                gap: 2px;
+            }
+
+            .logo,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .menu-item {
+                width: 55px;
+                min-height: 48px;
+            }
+
+            .hero {
+                padding: 100px 22px 70px;
+                min-height: 420px;
+            }
+
+            .hero-content h1 {
+                font-size: 29px;
+            }
+
+            .hero-content h2 {
+                font-size: 25px;
+            }
+
+            .topbar {
+                top: 18px;
+                right: 18px;
+            }
+
+            .content {
+                padding: 25px 20px 40px;
+            }
+
+            .feature-section,
+            .info-section {
+                padding: 40px 20px 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats,
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                min-height: 125px;
+            }
+
+            .hero-content h1 {
+                font-size: 26px;
+            }
+
+            .hero-content h2 {
+                font-size: 23px;
+            }
+        }
+
+/* =========================================================
+   BANK SAMPAH RW 04 — ADMIN VISUAL SYSTEM
+   Selaras dengan dashboard publik
+========================================================= */
+
+:root {
+    --eco-primary: #28734b;
+    --eco-dark: #123d2a;
+    --eco-deep: #092719;
+    --eco-light: #edf5ee;
+    --eco-accent: #b8d9a9;
+    --eco-text: #20392b;
+    --eco-muted: #718078;
+    --page-bg: #f8faf7;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 28px;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--page-bg);
+    color: var(--eco-text);
+}
+
+.admin-scroll-progress {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 3px;
+    background: #a7d98c;
+    z-index: 1000;
+}
+
+.sidebar {
+    top: 12px;
+    left: 12px;
+    width: 70px;
+    height: calc(100vh - 24px);
+    padding: 13px 5px;
+    gap: 13px;
+    border: 1px solid #e8eee8;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 15px 45px #102c1d18;
+}
+
+.logo {
+    color: var(--eco-dark);
+    font-weight: 800;
+}
+
+.menu-item {
+    color: #829187;
+    border-radius: 15px;
+    transition: .25s ease;
+}
+
+.menu-item:hover,
+.menu-item.active {
+    color: var(--eco-primary);
+    background: var(--eco-light);
+}
+
+.menu-item span {
+    font-size: 19px;
+}
+
+.hero {
+    min-height: 350px;
+    padding: 75px 45px 70px 110px;
+    background:
+        linear-gradient(90deg, #071d13ed 0%, #0a2a1ccf 55%, #0b2b1d73 100%),
+        url('/images/hero-bank-sampah.jpg') center/cover no-repeat,
+        linear-gradient(135deg, #123d2a, #28734b);
+}
+
+.top-label {
+    background: #ffffffed;
+    color: var(--eco-dark);
+    border-radius: 99px;
+    font-size: 11px;
+    letter-spacing: .04em;
+}
+
+.top-icon {
+    background: #ffffffed;
+    color: var(--eco-primary);
+}
+
+.hero-content .eyebrow {
+    color: var(--eco-accent);
+    font-size: 11px;
+    letter-spacing: .18em;
+}
+
+.hero-content h1 {
+    color: #fff;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -.045em;
+}
+
+.hero-content h2 {
+    color: var(--eco-accent);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 500;
+    letter-spacing: -.035em;
+}
+
+.hero-content p {
+    color: #d3e0d6;
+    line-height: 1.85;
+}
+
+.hero-button {
+    color: var(--eco-dark);
+    background: #f7faf5;
+    border-radius: 99px;
+    padding: 13px 22px;
+    transition: .25s ease;
+}
+
+.hero-button:hover {
+    color: var(--eco-dark);
+    background: var(--eco-accent);
+    transform: translateY(-2px);
+}
+
+.wave {
+    display: none;
+}
+
+.content {
+    padding: 48px 5% 55px 110px;
+    background:
+        radial-gradient(circle at 90% 0%, #285e40 0, transparent 35%),
+        linear-gradient(125deg, #0e3322, #123d2a);
+}
+
+.section-heading h2 {
+    color: #fff;
+    font-size: 25px;
+    letter-spacing: -.035em;
+}
+
+.section-heading p {
+    color: #c5d6ca;
+}
+
+.stats {
+    gap: 16px;
+}
+
+.stat-card {
+    min-width: 0;
+    min-height: 165px;
+    padding: 23px 20px;
+    border: 1px solid #ffffff20;
+    border-radius: 18px;
+    background: #ffffff0b;
+    box-shadow: none;
+    transition: transform .25s ease, background .25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    background: #ffffff14;
+}
+
+.stat-icon {
+    color: var(--eco-accent);
+    font-size: 22px;
+}
+
+.stat-card h3 {
+    color: #c5d6ca;
+    font-size: 11px;
+}
+
+.stat-number {
+    color: #fff;
+    font-size: clamp(22px, 2.2vw, 29px);
+    letter-spacing: -.035em;
+}
+
+.stat-note {
+    color: #a9d39a;
+    line-height: 1.5;
+}
+
+.feature-section {
+    padding: 65px 6% 70px 110px;
+    background: var(--page-bg);
+}
+
+.feature-heading h2 {
+    color: var(--eco-dark);
+    font-size: 27px;
+    letter-spacing: -.04em;
+}
+
+.feature-heading p {
+    color: var(--eco-muted);
+    line-height: 1.8;
+}
+
+.feature-grid {
+    gap: 18px;
+}
+
+.feature-card {
+    min-width: 0;
+    border: 1px solid #e4eee6;
+    border-radius: 20px;
+    padding: 24px;
+    background: #fff;
+    box-shadow: 0 8px 28px #1a3a2410;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #b8d9a9;
+    box-shadow: 0 15px 35px #1a3a2418;
+}
+
+.feature-icon {
+    background: var(--eco-light);
+    color: var(--eco-primary);
+    border-radius: 13px;
+}
+
+.feature-card h3 {
+    color: var(--eco-dark);
+    font-size: 15px;
+}
+
+.feature-card p {
+    color: var(--eco-muted);
+    line-height: 1.8;
+}
+
+.feature-link {
+    color: var(--eco-primary);
+}
+
+.info-section {
+    padding: 45px 6% 55px 110px;
+    background: #edf5ee;
+}
+
+.info-box {
+    border: 1px solid #e4eee6;
+    border-left: 4px solid var(--eco-primary);
+    border-radius: 20px;
+    box-shadow: 0 8px 28px #1a3a2410;
+}
+
+.info-box h3 {
+    color: var(--eco-dark);
+}
+
+.info-box p {
+    color: #65776b;
+    line-height: 1.9;
+}
+
+footer {
+    background: #092719;
+    color: #c5d6ca;
+}
+
+.word-reveal {
+    overflow: hidden;
+}
+
+.word-reveal .word {
+    display: inline-block;
+    margin-right: .22em;
+    transform-origin: center bottom;
+}
+
+@media (max-width: 950px) {
+    .content,
+    .feature-section,
+    .info-section {
+        padding-left: 105px;
+        padding-right: 25px;
+    }
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        top: auto;
+        bottom: 10px;
+        left: 10px;
+        transform: none;
+        width: calc(100% - 20px);
+        height: 68px;
+        padding: 5px 7px;
+        gap: 2px;
+        flex-direction: row;
+        justify-content: space-around;
+        overflow-x: auto;
+        border-radius: 20px;
+    }
+
+    .logo,
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .menu-item {
+        flex: 1 0 48px;
+        width: auto;
+        min-width: 0;
+        min-height: 48px;
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: 390px;
+        padding: 100px 22px 60px;
+    }
+
+    .topbar {
+        top: 18px;
+        right: 18px;
+    }
+
+    .content,
+    .feature-section,
+    .info-section {
+        padding: 40px 20px 45px;
+    }
+
+    .content {
+        padding-bottom: 55px;
+    }
+
+    .feature-section {
+        padding-bottom: 100px;
+    }
+
+    .stats,
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .stats,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        min-height: 130px;
+    }
+
+    .hero-content h1 {
+        font-size: 29px;
+    }
+
+    .hero-content h2 {
+        font-size: 25px;
+    }
+
+    .feature-card {
+        padding: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}

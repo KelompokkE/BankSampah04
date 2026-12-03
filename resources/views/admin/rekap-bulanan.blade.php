@@ -3,233 +3,449 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Rekap Bulanan - Bank Sampah RW 04</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 25px;
-            background: #f4f7f6;
-            color: #263238;
-        }
 
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .header, .panel, .card {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.05);
-        }
-
-        .header h1 {
-            margin-top: 0;
-        }
-
-        .filter {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            align-items: end;
-        }
-
-        .filter div {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        input, select, button, .back {
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-
-        button {
-            background: #16834a;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-
-        .back {
-            display: inline-block;
-            text-decoration: none;
-            color: #263238;
-            margin-bottom: 15px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 15px;
-        }
-
-        .card h3 {
-            font-size: 15px;
-            color: #607d8b;
-            margin-top: 0;
-        }
-
-        .number {
-            font-size: 25px;
-            font-weight: bold;
-            color: #16834a;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 12px;
-        }
-
-        th, td {
-            border-bottom: 1px solid #e5e5e5;
-            padding: 12px;
-            text-align: left;
-        }
-
-        th {
-            background: #edf5ef;
-        }
-
-        .empty {
-            color: #777;
-            padding: 15px 0;
-        }
-
-        @media (max-width: 600px) {
-            body { padding: 12px; }
-            .panel { overflow-x: auto; }
-        }
-    </style>
+    @vite([
+        'resources/css/dashboard-admin.css',
+        'resources/js/dashboard-admin.js',
+        'resources/css/rekap-bulanan.css',
+        'resources/js/rekap-bulanan.js'
+    ])
 </head>
-<body>
-<div class="container">
+<body class="rekap-page">
 
-    <a href="{{ route('admin.dashboard') }}" class="back">
-        &larr; Kembali ke Dashboard
+@php
+    $daftarBulan = [
+        1 => 'Januari', 2 => 'Februari', 3 => 'Maret',
+        4 => 'April', 5 => 'Mei', 6 => 'Juni',
+        7 => 'Juli', 8 => 'Agustus', 9 => 'September',
+        10 => 'Oktober', 11 => 'November', 12 => 'Desember',
+    ];
+
+    $namaBulan = $daftarBulan[$bulan] ?? 'Bulan';
+    $periode = $namaBulan . ' ' . $tahun;
+@endphp
+
+<div class="admin-scroll-progress"></div>
+
+<aside class="sidebar">
+    <div class="logo">EV</div>
+
+    <a href="{{ route('admin.dashboard') }}" class="menu-item">
+        <span>⌂</span>Home
     </a>
 
-    <div class="header">
-        <h1>Rekap Bulanan Bank Sampah RW 04</h1>
-        <p>Ringkasan otomatis berdasarkan transaksi yang telah dimasukkan pengelola.</p>
+    <a href="{{ route('admin.nasabah.index') }}" class="menu-item">
+        <span>♙</span>Nasabah
+    </a>
 
-        <form method="GET" action="{{ route('admin.rekap-bulanan.index') }}" class="filter">
+    <a href="{{ route('admin.jenis-sampah.index') }}" class="menu-item">
+        <span>♻</span>Jenis Sampah
+    </a>
+
+    <a href="{{ route('admin.pengumpulan.index') }}" class="menu-item">
+        <span>♻</span>Kumpul
+    </a>
+
+    <a href="{{ route('admin.penimbangan.index') }}" class="menu-item">
+        <span>⚖</span>Timbang
+    </a>
+
+    <a href="{{ route('admin.rekap-bulanan.index') }}" class="menu-item active">
+        <span>▣</span>Rekap
+    </a>
+
+    <div class="sidebar-bottom">
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="logout-icon" title="Keluar">⇥</button>
+        </form>
+    </div>
+</aside>
+
+<main class="rekap-main">
+
+    <header class="rekap-topbar">
+        <div>
+            <span class="rekap-breadcrumb">Dashboard / Rekap Bulanan</span>
+            <p class="rekap-topbar-caption">Pusat informasi dan transparansi pengelolaan</p>
+        </div>
+
+        <a href="{{ route('admin.dashboard') }}" class="rekap-back-link">
+            <span>←</span> Dashboard
+        </a>
+    </header>
+
+    <section class="rekap-hero" data-rekap-reveal>
+        <div class="rekap-hero-content">
+            <span class="rekap-eyebrow">LAPORAN PENGELOLAAN</span>
+            <h1>Rekap Bulanan</h1>
+            <p>
+                Pantau hasil pengumpulan, penimbangan, dan penyaluran
+                Bank Sampah RW 04 dalam satu ringkasan.
+            </p>
+
+            <div class="rekap-period">
+                <span class="rekap-period-icon">▦</span>
+                <span>Periode laporan</span>
+                <strong>{{ $periode }}</strong>
+            </div>
+        </div>
+
+        <div class="rekap-hero-decoration" aria-hidden="true">
+            <div class="rekap-decoration-circle circle-one"></div>
+            <div class="rekap-decoration-circle circle-two"></div>
+            <div class="rekap-decoration-icon">▣</div>
+            <span class="rekap-decoration-leaf leaf-one">✳</span>
+            <span class="rekap-decoration-leaf leaf-two">✳</span>
+        </div>
+    </section>
+
+    <section class="rekap-filter-section" data-rekap-reveal>
+        <div class="rekap-filter-heading">
+            <div class="rekap-section-icon">⌕</div>
             <div>
-                <label for="bulan">Pilih Bulan</label>
+                <h2>Pilih Periode Rekap</h2>
+                <p>Tentukan bulan dan tahun untuk melihat laporan.</p>
+            </div>
+        </div>
+
+        <form method="GET"
+              action="{{ route('admin.rekap-bulanan.index') }}"
+              class="rekap-filter-form">
+
+            <div class="rekap-field">
+                <label for="bulan">Bulan</label>
                 <select name="bulan" id="bulan">
-                    @foreach ([
-                        1 => 'Januari', 2 => 'Februari', 3 => 'Maret',
-                        4 => 'April', 5 => 'Mei', 6 => 'Juni',
-                        7 => 'Juli', 8 => 'Agustus', 9 => 'September',
-                        10 => 'Oktober', 11 => 'November', 12 => 'Desember'
-                    ] as $nomor => $nama)
-                        <option value="{{ $nomor }}" {{ $bulan == $nomor ? 'selected' : '' }}>
+                    @foreach ($daftarBulan as $nomor => $nama)
+                        <option value="{{ $nomor }}" {{ (int) $bulan === $nomor ? 'selected' : '' }}>
                             {{ $nama }}
                         </option>
                     @endforeach
                 </select>
             </div>
 
-            <div>
-                <label for="tahun">Pilih Tahun</label>
-                <input type="number" name="tahun" id="tahun"
-                       value="{{ $tahun }}" min="2000" max="2100">
+            <div class="rekap-field">
+                <label for="tahun">Tahun</label>
+                <input
+                    type="number"
+                    name="tahun"
+                    id="tahun"
+                    value="{{ $tahun }}"
+                    min="2000"
+                    max="2100"
+                    required
+                >
             </div>
 
-            <button type="submit">Tampilkan Rekap</button>
+            <button type="submit" class="rekap-filter-button">
+                <span>⌕</span> Tampilkan Rekap
+            </button>
+
+            <button type="button" class="rekap-print-button" id="printRekapBtn">
+                <span>▤</span> Cetak Laporan
+            </button>
         </form>
-    </div>
+    </section>
 
-    <div class="cards">
-        <div class="card">
-            <h3>Transaksi Pengumpulan</h3>
-            <div class="number">{{ $rekap['pengumpulan']['jumlah_transaksi'] }}</div>
-            <p>Total berat: {{ number_format($rekap['pengumpulan']['total_berat'], 2, ',', '.') }} kg</p>
-        </div>
-
-        <div class="card">
-            <h3>Transaksi Penimbangan</h3>
-            <div class="number">{{ $rekap['penimbangan']['jumlah_transaksi'] }}</div>
-            <p>Total berat: {{ number_format($rekap['penimbangan']['total_berat'], 2, ',', '.') }} kg</p>
-        </div>
-
-        <div class="card">
-            <h3>Nilai Penimbangan</h3>
-            <div class="number" style="font-size:21px">
-                Rp {{ number_format($rekap['penimbangan']['total_nilai'], 0, ',', '.') }}
+    <section class="rekap-summary-section">
+        <div class="rekap-section-heading" data-rekap-reveal>
+            <div>
+                <span class="rekap-section-kicker">RINGKASAN UTAMA</span>
+                <h2>Hasil Pengelolaan Bulan Ini</h2>
+                <p>Ringkasan otomatis berdasarkan data transaksi periode {{ $periode }}.</p>
             </div>
-            <p>Nilai berdasarkan harga saat penimbangan.</p>
+            <span class="rekap-live-label"><i></i> Data otomatis</span>
         </div>
-    </div>
 
-    <div class="panel">
-        <h2>Rincian Pengumpulan</h2>
-        @if ($rekap['pengumpulan']['rincian']->isEmpty())
-            <p class="empty">Belum ada data pengumpulan pada bulan ini.</p>
-        @else
-            <table>
-                <thead>
-                    <tr>
-                        <th>No.</th>
-                        <th>Jenis Sampah</th>
-                        <th>Total Berat</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($rekap['pengumpulan']['rincian'] as $index => $item)
+        <div class="rekap-summary-grid">
+
+            <article class="rekap-summary-card collection-card" data-rekap-reveal>
+                <div class="rekap-card-top">
+                    <div class="rekap-card-icon">♻</div>
+                    <span class="rekap-card-index">01</span>
+                </div>
+                <p class="rekap-card-label">Total Pengumpulan</p>
+                <h3>{{ number_format($rekap['pengumpulan']['total_berat'], 2, ',', '.') }} <small>kg</small></h3>
+                <div class="rekap-card-foot">
+                    <span>{{ number_format($rekap['pengumpulan']['jumlah_transaksi']) }} transaksi</span>
+                    <span class="rekap-card-arrow">↗</span>
+                </div>
+            </article>
+
+            <article class="rekap-summary-card weighing-card" data-rekap-reveal>
+                <div class="rekap-card-top">
+                    <div class="rekap-card-icon">⚖</div>
+                    <span class="rekap-card-index">02</span>
+                </div>
+                <p class="rekap-card-label">Total Penimbangan</p>
+                <h3>{{ number_format($rekap['penimbangan']['total_berat'], 2, ',', '.') }} <small>kg</small></h3>
+                <div class="rekap-card-foot">
+                    <span>{{ number_format($rekap['penimbangan']['jumlah_transaksi']) }} transaksi</span>
+                    <span class="rekap-card-arrow">↗</span>
+                </div>
+            </article>
+
+            <article class="rekap-summary-card value-card" data-rekap-reveal>
+                <div class="rekap-card-top">
+                    <div class="rekap-card-icon">◇</div>
+                    <span class="rekap-card-index">03</span>
+                </div>
+                <p class="rekap-card-label">Nilai Hasil Penimbangan</p>
+                <h3 class="rekap-currency">Rp {{ number_format($rekap['penimbangan']['total_nilai'], 0, ',', '.') }}</h3>
+                <div class="rekap-card-foot">
+                    <span>Nilai berdasarkan harga penimbangan</span>
+                    <span class="rekap-card-arrow">↗</span>
+                </div>
+            </article>
+
+            <article class="rekap-summary-card distribution-card" data-rekap-reveal>
+                <div class="rekap-card-top">
+                    <div class="rekap-card-icon">♡</div>
+                    <span class="rekap-card-index">04</span>
+                </div>
+                <p class="rekap-card-label">Dana Tersalurkan</p>
+                <h3 class="rekap-currency">Rp {{ number_format($rekap['penyaluran']['total_dana'], 0, ',', '.') }}</h3>
+                <div class="rekap-card-foot">
+                    <span>{{ number_format($rekap['penyaluran']['jumlah_penerima']) }} penerima</span>
+                    <span class="rekap-card-arrow">↗</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="rekap-detail-section">
+        <div class="rekap-section-heading" data-rekap-reveal>
+            <div>
+                <span class="rekap-section-kicker">RINCIAN DATA</span>
+                <h2>Detail Pengelolaan</h2>
+                <p>Informasi lebih lengkap dari setiap kegiatan pengelolaan sampah.</p>
+            </div>
+        </div>
+
+        {{-- RINCIAN PENGUMPULAN --}}
+        <article class="rekap-data-panel" data-rekap-reveal>
+            <div class="rekap-panel-heading">
+                <div class="rekap-panel-title">
+                    <div class="rekap-panel-icon collection-icon">♻</div>
+                    <div>
+                        <span class="rekap-panel-kicker">BAGIAN 01</span>
+                        <h3>Rincian Pengumpulan</h3>
+                        <p>Berat sampah yang dikumpulkan dari rumah warga.</p>
+                    </div>
+                </div>
+                <div class="rekap-panel-total">
+                    <strong>{{ number_format($rekap['pengumpulan']['total_berat'], 2, ',', '.') }} kg</strong>
+                    <span>Total berat</span>
+                </div>
+            </div>
+
+            <div class="rekap-table-wrap">
+                <table class="rekap-table">
+                    <thead>
                         <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ $item->nama }}</td>
-                            <td>{{ number_format($item->total_berat, 2, ',', '.') }} kg</td>
+                            <th width="70">No.</th>
+                            <th>Jenis Sampah</th>
+                            <th class="text-right">Total Berat</th>
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @endif
-    </div>
+                    </thead>
+                    <tbody>
+                        @forelse ($rekap['pengumpulan']['rincian'] as $index => $item)
+                            <tr>
+                                <td><span class="rekap-row-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span></td>
+                                <td>
+                                    <div class="rekap-type-cell">
+                                        <span class="rekap-type-dot"></span>
+                                        <strong>{{ $item->nama }}</strong>
+                                    </div>
+                                </td>
+                                <td class="text-right">
+                                    <strong class="rekap-table-value">
+                                        {{ number_format((float) $item->total_berat, 2, ',', '.') }} kg
+                                    </strong>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3">
+                                    <div class="rekap-empty">
+                                        <span>♻</span>
+                                        <strong>Belum ada data pengumpulan</strong>
+                                        <p>Data pengumpulan untuk periode {{ $periode }} belum tersedia.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </article>
 
-    <div class="panel">
-        <h2>Rincian Penimbangan</h2>
-        @if ($rekap['penimbangan']['rincian']->isEmpty())
-            <p class="empty">Belum ada data penimbangan pada bulan ini.</p>
-        @else
-            <table>
-                <thead>
-                    <tr>
-                        <th>No.</th>
-                        <th>Jenis Sampah</th>
-                        <th>Total Berat</th>
-                        <th>Total Nilai</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($rekap['penimbangan']['rincian'] as $index => $item)
+        {{-- RINCIAN PENIMBANGAN --}}
+        <article class="rekap-data-panel" data-rekap-reveal>
+            <div class="rekap-panel-heading">
+                <div class="rekap-panel-title">
+                    <div class="rekap-panel-icon weighing-icon">⚖</div>
+                    <div>
+                        <span class="rekap-panel-kicker">BAGIAN 02</span>
+                        <h3>Rincian Penimbangan</h3>
+                        <p>Hasil penimbangan sampah setelah proses pemilahan.</p>
+                    </div>
+                </div>
+                <div class="rekap-panel-total">
+                    <strong>{{ number_format($rekap['penimbangan']['total_berat'], 2, ',', '.') }} kg</strong>
+                    <span>Total berat</span>
+                </div>
+            </div>
+
+            <div class="rekap-table-wrap">
+                <table class="rekap-table">
+                    <thead>
                         <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ $item->nama }}</td>
-                            <td>{{ number_format($item->total_berat, 2, ',', '.') }} kg</td>
-                            <td>Rp {{ number_format($item->total_nilai, 0, ',', '.') }}</td>
+                            <th width="70">No.</th>
+                            <th>Jenis Sampah</th>
+                            <th class="text-right">Total Berat</th>
+                            <th class="text-right">Total Nilai</th>
                         </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        @endif
-    </div>
+                    </thead>
+                    <tbody>
+                        @forelse ($rekap['penimbangan']['rincian'] as $index => $item)
+                            <tr>
+                                <td><span class="rekap-row-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span></td>
+                                <td>
+                                    <div class="rekap-type-cell">
+                                        <span class="rekap-type-dot weighing-dot"></span>
+                                        <strong>{{ $item->nama }}</strong>
+                                    </div>
+                                </td>
+                                <td class="text-right">
+                                    <strong class="rekap-table-value">
+                                        {{ number_format((float) $item->total_berat, 2, ',', '.') }} kg
+                                    </strong>
+                                </td>
+                                <td class="text-right">
+                                    <strong class="rekap-table-value rekap-money">
+                                        Rp {{ number_format((float) $item->total_nilai, 0, ',', '.') }}
+                                    </strong>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4">
+                                    <div class="rekap-empty">
+                                        <span>⚖</span>
+                                        <strong>Belum ada data penimbangan</strong>
+                                        <p>Data penimbangan untuk periode {{ $periode }} belum tersedia.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </article>
 
-    <div class="panel">
-        <h2>Penyaluran Hasil</h2>
-        <p class="empty">
-            Fitur rekap penyaluran akan tersedia setelah modul Penyaluran Hasil selesai dikembangkan.
-        </p>
-    </div>
+        {{-- RINCIAN PENYALURAN --}}
+        <article class="rekap-data-panel" data-rekap-reveal>
+            <div class="rekap-panel-heading">
+                <div class="rekap-panel-title">
+                    <div class="rekap-panel-icon distribution-icon">♡</div>
+                    <div>
+                        <span class="rekap-panel-kicker">BAGIAN 03</span>
+                        <h3>Rincian Penyaluran</h3>
+                        <p>Rekap penyaluran dana berdasarkan kategori penerima.</p>
+                    </div>
+                </div>
+                <div class="rekap-panel-total">
+                    <strong>Rp {{ number_format($rekap['penyaluran']['total_dana'], 0, ',', '.') }}</strong>
+                    <span>Total penyaluran</span>
+                </div>
+            </div>
 
-</div>
+            <div class="rekap-distribution-stats">
+                <div>
+                    <span class="rekap-mini-icon">♡</span>
+                    <div>
+                        <strong>{{ number_format($rekap['penyaluran']['jumlah_penerima']) }}</strong>
+                        <small>Jumlah penerima</small>
+                    </div>
+                </div>
+                <div>
+                    <span class="rekap-mini-icon">▤</span>
+                    <div>
+                        <strong>{{ number_format($rekap['penyaluran']['jumlah_transaksi']) }}</strong>
+                        <small>Jumlah transaksi</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rekap-table-wrap">
+                <table class="rekap-table">
+                    <thead>
+                        <tr>
+                            <th width="70">No.</th>
+                            <th>Kategori Penyaluran</th>
+                            <th class="text-right">Jumlah Transaksi</th>
+                            <th class="text-right">Total Dana</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($rekap['penyaluran']['rincian'] as $index => $item)
+                            <tr>
+                                <td><span class="rekap-row-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span></td>
+                                <td>
+                                    <div class="rekap-type-cell">
+                                        <span class="rekap-type-dot distribution-dot"></span>
+                                        <strong>{{ $item->kategori }}</strong>
+                                    </div>
+                                </td>
+                                <td class="text-right">
+                                    <strong class="rekap-table-value">
+                                        {{ number_format((int) $item->jumlah_transaksi) }} transaksi
+                                    </strong>
+                                </td>
+                                <td class="text-right">
+                                    <strong class="rekap-table-value rekap-money">
+                                        Rp {{ number_format((float) $item->total_dana, 0, ',', '.') }}
+                                    </strong>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="4">
+                                    <div class="rekap-empty">
+                                        <span>♡</span>
+                                        <strong>Belum ada data penyaluran</strong>
+                                        <p>Data penyaluran untuk periode {{ $periode }} belum tersedia.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+
+    <section class="rekap-note" data-rekap-reveal>
+        <div class="rekap-note-icon">✳</div>
+        <div>
+            <strong>Rekap diperbarui secara otomatis</strong>
+            <p>
+                Ringkasan ini dihitung dari data pengumpulan, penimbangan,
+                dan penyaluran yang tercatat pada sistem untuk periode {{ $periode }}.
+                Perubahan transaksi akan tercermin saat halaman rekap dimuat kembali.
+            </p>
+        </div>
+    </section>
+
+    <footer class="rekap-footer">
+        <span>© {{ date('Y') }} Bank Sampah RW 04</span>
+        <span>Mengelola Sampah, Membangun Kepedulian</span>
+    </footer>
+
+</main>
 </body>
 </html>

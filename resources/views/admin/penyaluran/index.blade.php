@@ -3,600 +3,327 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>Penyaluran Hasil - Bank Sampah RW 04</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f3f7f3;
-            color: #243b2d;
-        }
-
-        .layout {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        .sidebar {
-            width: 245px;
-            background: #103c2b;
-            color: white;
-            padding: 28px 18px;
-        }
-
-        .brand {
-            font-size: 20px;
-            font-weight: bold;
-            margin: 5px 10px 35px;
-            line-height: 1.5;
-        }
-
-        .brand small {
-            display: block;
-            font-size: 12px;
-            color: #b8d6c2;
-            font-weight: normal;
-        }
-
-        .menu-title {
-            color: #a9c7b2;
-            font-size: 11px;
-            margin: 20px 10px 12px;
-            text-transform: uppercase;
-        }
-
-        .menu a {
-            display: block;
-            color: #e0eee4;
-            text-decoration: none;
-            padding: 13px 14px;
-            border-radius: 9px;
-            margin-bottom: 6px;
-            font-size: 14px;
-        }
-
-        .menu a:hover,
-        .menu a.active {
-            background: #28734e;
-            color: white;
-        }
-
-        .main {
-            flex: 1;
-            padding: 32px;
-            min-width: 0;
-        }
-
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-
-        .topbar h1 {
-            font-size: 25px;
-            margin-bottom: 7px;
-        }
-
-        .subtitle {
-            color: #7b8c80;
-            font-size: 14px;
-        }
-
-        .admin-label {
-            background: white;
-            padding: 11px 16px;
-            border-radius: 10px;
-            font-size: 13px;
-            box-shadow: 0 2px 8px #00000008;
-        }
-
-        .summary {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 17px;
-            margin-bottom: 25px;
-        }
-
-        .summary-card {
-            background: white;
-            border-radius: 13px;
-            padding: 21px;
-            box-shadow: 0 3px 12px #00000008;
-            border: 1px solid #e8eee9;
-        }
-
-        .summary-card p {
-            color: #78887c;
-            font-size: 13px;
-            margin-bottom: 13px;
-        }
-
-        .summary-card h2 {
-            font-size: 23px;
-            color: #174b32;
-        }
-
-        .summary-card small {
-            display: block;
-            color: #8a9a8e;
-            margin-top: 8px;
-            font-size: 12px;
-        }
-
-        .content-card {
-            background: white;
-            border-radius: 13px;
-            padding: 24px;
-            box-shadow: 0 3px 12px #00000008;
-            border: 1px solid #e8eee9;
-        }
-
-        .content-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 22px;
-        }
-
-        .content-header h2 {
-            font-size: 18px;
-        }
-
-        .btn {
-            border: none;
-            padding: 11px 16px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 13px;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: #23764b;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #185c38;
-        }
-
-        .btn-edit {
-            background: #fff4d8;
-            color: #9b6b00;
-            padding: 8px 11px;
-        }
-
-        .btn-delete {
-            background: #ffe5e5;
-            color: #c43c3c;
-            padding: 8px 11px;
-        }
-
-        .table-wrapper {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 750px;
-        }
-
-        th {
-            background: #f2f7f3;
-            color: #52675a;
-            font-size: 12px;
-            text-align: left;
-            padding: 15px 12px;
-        }
-
-        td {
-            padding: 15px 12px;
-            border-bottom: 1px solid #edf1ed;
-            font-size: 13px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 11px;
-            background: #e8f5ec;
-            color: #28734e;
-        }
-
-        .empty {
-            text-align: center;
-            padding: 35px;
-            color: #8b9a8e;
-        }
-
-        .message {
-            background: #e5f5e9;
-            color: #21643c;
-            padding: 13px 16px;
-            border-radius: 8px;
-            margin-bottom: 18px;
-            font-size: 13px;
-        }
-
-        .error {
-            color: #c0392b;
-            font-size: 12px;
-            margin-top: 5px;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: #00000070;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            z-index: 10;
-        }
-
-        .modal.show {
-            display: flex;
-        }
-
-        .modal-box {
-            background: white;
-            width: 100%;
-            max-width: 520px;
-            padding: 25px;
-            border-radius: 14px;
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 22px;
-        }
-
-        .close {
-            border: none;
-            background: none;
-            font-size: 25px;
-            cursor: pointer;
-            color: #777;
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            border: 1px solid #dce5dd;
-            border-radius: 8px;
-            padding: 12px;
-            font-size: 13px;
-            outline: none;
-        }
-
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: #39875b;
-        }
-
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .btn-cancel {
-            background: #edf1ed;
-            color: #52675a;
-        }
-
-        .action-group {
-            display: flex;
-            gap: 6px;
-        }
-
-        @media (max-width: 1000px) {
-            .summary {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 700px) {
-            .layout {
-                flex-direction: column;
-            }
-
-            .sidebar {
-                width: 100%;
-            }
-
-            .main {
-                padding: 18px;
-            }
-
-            .summary {
-                grid-template-columns: 1fr;
-            }
-
-            .topbar {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .content-card {
-                padding: 16px;
-            }
-        }
-    </style>
+    @vite([
+        'resources/css/dashboard-admin.css',
+        'resources/js/dashboard-admin.js',
+        'resources/css/penyaluran.css',
+        'resources/js/penyaluran.js'
+    ])
 </head>
+<body class="penyaluran-page">
 
-<body>
-<div class="layout">
+<div class="admin-layout">
+    <div class="admin-scroll-progress" aria-hidden="true"></div>
 
     <aside class="sidebar">
-        <div class="brand">
-            🌿 BANK SAMPAH
-            <small>RW 04 Cikokol</small>
+        <div class="logo">EV</div>
+
+        <a href="{{ route('admin.dashboard') }}" class="menu-item">
+            <span>⌂</span>Home
+        </a>
+
+        <a href="{{ route('admin.nasabah.index') }}" class="menu-item">
+            <span>♙</span>Nasabah
+        </a>
+
+        <a href="{{ route('admin.jenis-sampah.index') }}" class="menu-item">
+            <span>♻</span>Jenis Sampah
+        </a>
+
+        <a href="{{ route('admin.pengumpulan.index') }}" class="menu-item">
+            <span>♻</span>Kumpul
+        </a>
+
+        <a href="{{ route('admin.penimbangan.index') }}" class="menu-item">
+            <span>⚖</span>Timbang
+        </a>
+
+        <a href="{{ route('admin.rekap-bulanan.index') }}" class="menu-item">
+            <span>▣</span>Rekap
+        </a>
+
+        <a href="{{ route('admin.penyaluran.index') }}" class="menu-item active">
+            <span>♡</span>Penyaluran
+        </a>
+
+        <div class="sidebar-bottom">
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="logout-icon" title="Keluar">⇥</button>
+            </form>
         </div>
-
-        <div class="menu-title">Menu Utama</div>
-
-        <nav class="menu">
-            <a href="{{ route('admin.dashboard') }}">⌂ Dashboard</a>
-            <a href="{{ route('admin.nasabah.index') }}">♙ Data Nasabah</a>
-            <a href="{{ route('admin.pengumpulan.index') }}">♻ Pengumpulan</a>
-            <a href="{{ route('admin.jenis-sampah.index') }}">▤ Jenis Sampah</a>
-            <a href="{{ route('admin.penimbangan.index') }}">⚖ Penimbangan</a>
-            <a href="{{ route('admin.penyaluran.index') }}" class="active">♡ Penyaluran Hasil</a>
-        </nav>
     </aside>
 
-    <main class="main">
-
-        <div class="topbar">
+    <main class="admin-main">
+        <header class="distribution-topbar">
             <div>
+                <span class="eyebrow">KEPEDULIAN UNTUK SESAMA</span>
                 <h1>Penyaluran Hasil</h1>
-                <p class="subtitle">Kelola dan pantau penyaluran hasil Bank Sampah RW 04 Cikokol.</p>
+                <p>Dokumentasikan hasil pengelolaan sampah yang kembali memberi manfaat bagi masyarakat.</p>
             </div>
-
-            <div class="admin-label">Administrator</div>
-        </div>
+            <div class="admin-chip">
+                <span class="admin-avatar">A</span>
+                <span><strong>Administrator</strong><small>Pengelola Bank Sampah</small></span>
+            </div>
+        </header>
 
         @if(session('success'))
-            <div class="message">{{ session('success') }}</div>
+            <div class="notice notice-success">
+                <span>✓</span>{{ session('success') }}
+            </div>
         @endif
 
         @if($errors->any())
-            <div class="message" style="background:#fff0f0;color:#a83232;">
-                Ada data yang belum sesuai. Silakan periksa kembali formulir.
+            <div class="notice notice-error">
+                <span>!</span>
+                <div>
+                    <strong>Data belum berhasil disimpan.</strong>
+                    <ul>
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
             </div>
         @endif
 
-        <section class="summary">
-            <div class="summary-card">
-                <p>Total Dana Disalurkan</p>
-                <h2>Rp {{ number_format($totalDana, 0, ',', '.') }}</h2>
-                <small>Akumulasi seluruh penyaluran</small>
-            </div>
-
-            <div class="summary-card">
-                <p>Total Penerima</p>
-                <h2>{{ $totalPenerima }}</h2>
-                <small>Nama penerima yang tercatat</small>
-            </div>
-
-            <div class="summary-card">
-                <p>Penyaluran Janda</p>
-                <h2>Rp {{ number_format($totalJanda, 0, ',', '.') }}</h2>
-                <small>Total berdasarkan kategori</small>
-            </div>
-
-            <div class="summary-card">
-                <p>Penyaluran Yatim Piatu & Dhuafa</p>
-                <h2>Rp {{ number_format($totalYatim + $totalDhuafa, 0, ',', '.') }}</h2>
-                <small>Gabungan dua kategori</small>
-            </div>
-        </section>
-
-        <section class="content-card">
-            <div class="content-header">
-                <div>
-                    <h2>Riwayat Penyaluran</h2>
-                    <p class="subtitle" style="margin-top:7px;">
-                        Daftar penyaluran hasil kepada penerima manfaat.
-                    </p>
-                </div>
-
-                <button class="btn btn-primary" onclick="openAddModal()">
-                    + Tambah Penyaluran
+        <section class="distribution-hero" data-reveal-card>
+            <div class="hero-decoration hero-decoration-one"></div>
+            <div class="hero-decoration hero-decoration-two"></div>
+            <div class="distribution-hero-copy">
+                <span class="hero-kicker">DARI SAMPAH MENJADI MANFAAT</span>
+                <h2>Langkah kecil yang<br><em>berarti bagi sesama.</em></h2>
+                <p>Setiap sampah yang dikelola dengan baik dapat menjadi bagian dari bantuan dan kepedulian untuk warga yang membutuhkan.</p>
+                <button type="button" class="distribution-primary-button" data-open-add>
+                    <span>＋</span> Catat Penyaluran
                 </button>
             </div>
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Tanggal</th>
-                            <th>Nama Penerima</th>
-                            <th>Kategori</th>
-                            <th>Jumlah</th>
-                            <th>Keterangan</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        @forelse($penyalurans as $index => $item)
-                            <tr>
-                                <td>{{ $index + 1 }}</td>
-                                <td>{{ $item->tanggal_penyaluran->format('d/m/Y') }}</td>
-                                <td>{{ $item->nama_penerima }}</td>
-                                <td><span class="badge">{{ $item->kategori }}</span></td>
-                                <td>Rp {{ number_format($item->jumlah, 0, ',', '.') }}</td>
-                                <td>{{ $item->keterangan ?: '-' }}</td>
-                                <td>
-                                    <div class="action-group">
-                                        <button
-                                            class="btn btn-edit"
-                                            onclick="openEditModal(
-                                                {{ $item->id }},
-                                                @js($item->tanggal_penyaluran->format('Y-m-d')),
-                                                @js($item->nama_penerima),
-                                                @js($item->kategori),
-                                                @js($item->jumlah),
-                                                @js($item->keterangan)
-                                            )">
-                                            Edit
-                                        </button>
-
-                                        <form action="{{ route('admin.penyaluran.destroy', $item->id) }}"
-                                              method="POST"
-                                              onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-delete">Hapus</button>
-                                        </form>
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="7" class="empty">
-                                    <div style="font-size:30px;margin-bottom:10px;">🌱</div>
-                                    Belum ada data penyaluran.
-                                    <br>
-                                    Silakan klik tombol Tambah Penyaluran untuk memulai.
-                                </td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+            <div class="hero-illustration" aria-hidden="true">
+                <div class="illustration-circle">
+                    <span class="illustration-leaf">♧</span>
+                    <span class="illustration-heart">♡</span>
+                    <span class="illustration-spark spark-one">✦</span>
+                    <span class="illustration-spark spark-two">✧</span>
+                </div>
+                <div class="illustration-caption">Peduli · Berbagi · Berkelanjutan</div>
             </div>
         </section>
 
-    </main>
-</div>
+        <section class="distribution-stats">
+            <article class="distribution-stat" data-reveal-card>
+                <div class="stat-icon stat-icon-green">↗</div>
+                <div class="stat-copy">
+                    <span>Total Dana Disalurkan</span>
+                    <strong>Rp {{ number_format((float) $totalDana, 0, ',', '.') }}</strong>
+                    <small>Akumulasi seluruh penyaluran</small>
+                </div>
+            </article>
+            <article class="distribution-stat" data-reveal-card>
+                <div class="stat-icon stat-icon-sage">♡</div>
+                <div class="stat-copy">
+                    <span>Total Penerima</span>
+                    <strong>{{ number_format($totalPenerima, 0, ',', '.') }}</strong>
+                    <small>Nama penerima yang tercatat</small>
+                </div>
+            </article>
+            <article class="distribution-stat" data-reveal-card>
+                <div class="stat-icon stat-icon-gold">✿</div>
+                <div class="stat-copy">
+                    <span>Penyaluran Janda</span>
+                    <strong>Rp {{ number_format((float) $totalJanda, 0, ',', '.') }}</strong>
+                    <small>Total berdasarkan kategori</small>
+                </div>
+            </article>
+            <article class="distribution-stat" data-reveal-card>
+                <div class="stat-icon stat-icon-peach">☼</div>
+                <div class="stat-copy">
+                    <span>Yatim Piatu & Dhuafa</span>
+                    <strong>Rp {{ number_format((float) ($totalYatim + $totalDhuafa), 0, ',', '.') }}</strong>
+                    <small>Gabungan dua kategori</small>
+                </div>
+            </article>
+        </section>
 
-<!-- Modal Tambah dan Edit -->
-<div class="modal" id="formModal">
-    <div class="modal-box">
-        <div class="modal-header">
-            <h2 id="modalTitle">Tambah Penyaluran</h2>
-            <button class="close" onclick="closeModal()">&times;</button>
-        </div>
-
-        <form id="penyaluranForm" method="POST">
-            @csrf
-            <input type="hidden" name="_method" id="formMethod" value="POST">
-
-            <div class="form-group">
-                <label>Tanggal Penyaluran</label>
-                <input type="date" name="tanggal_penyaluran" id="tanggal" required>
-                @error('tanggal_penyaluran') <div class="error">{{ $message }}</div> @enderror
+        <section class="distribution-section">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">CERITA KEBAIKAN</span>
+                    <h2>Dokumentasi <em>penyaluran.</em></h2>
+                    <p>Foto dan catatan kegiatan penyaluran hasil Bank Sampah RW 04.</p>
+                </div>
+                <span class="record-count">{{ $penyalurans->count() }} catatan</span>
             </div>
 
-            <div class="form-group">
-                <label>Nama Penerima</label>
-                <input type="text" name="nama_penerima" id="nama" placeholder="Masukkan nama penerima" required>
-                @error('nama_penerima') <div class="error">{{ $message }}</div> @enderror
-            </div>
-
-            <div class="form-group">
-                <label>Kategori Penerima</label>
-                <select name="kategori" id="kategori" required>
-                    <option value="">-- Pilih Kategori --</option>
+            <div class="distribution-toolbar">
+                <div class="distribution-search">
+                    <span>⌕</span>
+                    <input type="search" id="distributionSearch" placeholder="Cari nama, kategori, atau keterangan...">
+                </div>
+                <select id="categoryFilter" aria-label="Filter kategori">
+                    <option value="">Semua kategori</option>
                     <option value="Janda">Janda</option>
                     <option value="Anak Yatim Piatu">Anak Yatim Piatu</option>
                     <option value="Dhuafa">Dhuafa</option>
                 </select>
-                @error('kategori') <div class="error">{{ $message }}</div> @enderror
             </div>
 
-            <div class="form-group">
-                <label>Jumlah Penyaluran (Rp)</label>
-                <input type="number" name="jumlah" id="jumlah" min="1" step="1" placeholder="Contoh: 100000" required>
-                @error('jumlah') <div class="error">{{ $message }}</div> @enderror
+            @if($penyalurans->isNotEmpty())
+                <div class="distribution-gallery" id="distributionGallery">
+                    @foreach($penyalurans as $item)
+                        <article class="distribution-card"
+                            data-distribution-card
+                            data-category="{{ $item->kategori }}"
+                            data-search="{{ strtolower($item->nama_penerima . ' ' . $item->kategori . ' ' . ($item->keterangan ?? '')) }}"
+                            data-reveal-card>
+                            <div class="distribution-photo">
+                                @if($item->foto_path)
+                                    <img src="{{ asset('storage/' . $item->foto_path) }}"
+                                         alt="Dokumentasi penyaluran {{ $item->kategori }}"
+                                         loading="lazy">
+                                @else
+                                    <div class="photo-placeholder">
+                                        <span>♡</span>
+                                        <small>Dokumentasi belum tersedia</small>
+                                    </div>
+                                @endif
+                                <span class="photo-category">{{ $item->kategori }}</span>
+                            </div>
+
+                            <div class="distribution-card-body">
+                                <div class="distribution-card-date">
+                                    <span>▦</span>
+                                    {{ $item->tanggal_penyaluran->translatedFormat('d F Y') }}
+                                </div>
+                                <h3>{{ $item->nama_penerima }}</h3>
+                                <div class="distribution-card-amount">
+                                    <small>Jumlah bantuan</small>
+                                    <strong>Rp {{ number_format((float) $item->jumlah, 0, ',', '.') }}</strong>
+                                </div>
+                                @if($item->keterangan)
+                                    <p class="distribution-description">{{ $item->keterangan }}</p>
+                                @else
+                                    <p class="distribution-description muted-description">Tidak ada keterangan tambahan.</p>
+                                @endif
+                                <div class="distribution-card-actions">
+                                    <button type="button" class="card-action edit-action"
+                                        data-edit-distribution
+                                        data-id="{{ $item->id }}"
+                                        data-date="{{ $item->tanggal_penyaluran->format('Y-m-d') }}"
+                                        data-name="{{ $item->nama_penerima }}"
+                                        data-category="{{ $item->kategori }}"
+                                        data-amount="{{ $item->jumlah }}"
+                                        data-note="{{ $item->keterangan }}"
+                                        data-photo="{{ $item->foto_path ? asset('storage/' . $item->foto_path) : '' }}">
+                                        ✎ Edit
+                                    </button>
+                                    <form action="{{ route('admin.penyaluran.destroy', $item->id) }}"
+                                          method="POST"
+                                          onsubmit="return confirm('Yakin ingin menghapus catatan penyaluran ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="card-action delete-action">⌫ Hapus</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+                <div class="distribution-no-results" id="distributionNoResults" hidden>
+                    <span>⌕</span>
+                    <strong>Data tidak ditemukan</strong>
+                    <p>Coba gunakan kata kunci atau kategori yang berbeda.</p>
+                </div>
+            @else
+                <div class="distribution-empty">
+                    <span>♡</span>
+                    <h3>Belum ada dokumentasi penyaluran</h3>
+                    <p>Catat penyaluran pertama untuk mulai membangun dokumentasi kegiatan berbagi.</p>
+                    <button type="button" class="distribution-primary-button" data-open-add>＋ Tambah Penyaluran</button>
+                </div>
+            @endif
+        </section>
+
+        <footer class="distribution-footer">
+            <span>♡</span>
+            <p>Setiap kontribusi memiliki arti. Terima kasih telah menjadi bagian dari perubahan.</p>
+        </footer>
+    </main>
+</div>
+
+<div class="distribution-modal" id="distributionModal" aria-hidden="true">
+    <div class="distribution-modal-panel" role="dialog" aria-modal="true" aria-labelledby="distributionModalTitle">
+        <div class="modal-heading">
+            <div>
+                <span class="eyebrow">DOKUMENTASI KEGIATAN</span>
+                <h2 id="distributionModalTitle">Tambah Penyaluran</h2>
+                <p>Lengkapi informasi bantuan dan dokumentasi foto.</p>
+            </div>
+            <button type="button" class="modal-close" data-close-modal aria-label="Tutup">×</button>
+        </div>
+
+        <form id="distributionForm" method="POST" action="{{ route('admin.penyaluran.store') }}" enctype="multipart/form-data">
+            @csrf
+            <input type="hidden" name="_method" id="distributionMethod" value="POST">
+
+            <div class="form-grid">
+                <div class="distribution-form-group">
+                    <label for="distributionDate">Tanggal Penyaluran <span>*</span></label>
+                    <input type="date" id="distributionDate" name="tanggal_penyaluran" value="{{ old('tanggal_penyaluran') }}" required>
+                </div>
+
+                <div class="distribution-form-group">
+                    <label for="distributionCategory">Kategori Penerima <span>*</span></label>
+                    <select id="distributionCategory" name="kategori" required>
+                        <option value="">Pilih kategori</option>
+                        <option value="Janda" @selected(old('kategori') === 'Janda')>Janda</option>
+                        <option value="Anak Yatim Piatu" @selected(old('kategori') === 'Anak Yatim Piatu')>Anak Yatim Piatu</option>
+                        <option value="Dhuafa" @selected(old('kategori') === 'Dhuafa')>Dhuafa</option>
+                    </select>
+                </div>
+
+                <div class="distribution-form-group form-full">
+                    <label for="distributionName">Nama Penerima <span>*</span></label>
+                    <input type="text" id="distributionName" name="nama_penerima" value="{{ old('nama_penerima') }}" placeholder="Masukkan nama penerima" maxlength="255" required>
+                </div>
+
+                <div class="distribution-form-group form-full">
+                    <label for="distributionAmount">Jumlah Penyaluran (Rp) <span>*</span></label>
+                    <div class="amount-input-wrap">
+                        <span>Rp</span>
+                        <input type="number" id="distributionAmount" name="jumlah" value="{{ old('jumlah') }}" min="1" step="1" placeholder="Contoh: 100000" required>
+                    </div>
+                </div>
+
+                <div class="distribution-form-group form-full">
+                    <label for="distributionNote">Keterangan</label>
+                    <textarea id="distributionNote" name="keterangan" rows="3" placeholder="Tuliskan catatan singkat kegiatan (opsional)">{{ old('keterangan') }}</textarea>
+                </div>
+
+                <div class="distribution-form-group form-full">
+                    <label for="distributionPhoto">Foto Dokumentasi</label>
+                    <div class="photo-upload-area">
+                        <input type="file" id="distributionPhoto" name="foto" accept="image/jpeg,image/png,image/webp">
+                        <div class="upload-placeholder" id="uploadPlaceholder">
+                            <span>↑</span>
+                            <strong>Pilih foto dokumentasi</strong>
+                            <small>JPG, PNG, atau WEBP · Maksimal 5 MB</small>
+                        </div>
+                        <img src="" alt="Pratinjau foto dokumentasi" id="photoPreview" hidden>
+                    </div>
+                    <p class="existing-photo-note" id="existingPhotoNote" hidden>Foto lama akan diganti setelah data disimpan.</p>
+                </div>
             </div>
 
-            <div class="form-group">
-                <label>Keterangan</label>
-                <textarea name="keterangan" id="keterangan" rows="3" placeholder="Catatan tambahan (opsional)"></textarea>
-                @error('keterangan') <div class="error">{{ $message }}</div> @enderror
-            </div>
-
-            <div class="modal-actions">
-                <button type="button" class="btn btn-cancel" onclick="closeModal()">Batal</button>
-                <button type="submit" class="btn btn-primary">Simpan Data</button>
+            <div class="modal-form-actions">
+                <button type="button" class="modal-cancel" data-close-modal>Batal</button>
+                <button type="submit" class="distribution-primary-button" id="distributionSubmit">Simpan Penyaluran</button>
             </div>
         </form>
     </div>
 </div>
-
-<script>
-    const modal = document.getElementById('formModal');
-    const form = document.getElementById('penyaluranForm');
-
-    function openAddModal() {
-        form.action = "{{ route('admin.penyaluran.store') }}";
-        document.getElementById('formMethod').value = 'POST';
-        document.getElementById('modalTitle').textContent = 'Tambah Penyaluran';
-        form.reset();
-        modal.classList.add('show');
-    }
-
-    function openEditModal(id, tanggal, nama, kategori, jumlah, keterangan) {
-        form.action = `/admin/penyaluran/${id}`;
-        document.getElementById('formMethod').value = 'PUT';
-        document.getElementById('modalTitle').textContent = 'Edit Penyaluran';
-
-        document.getElementById('tanggal').value = tanggal;
-        document.getElementById('nama').value = nama;
-        document.getElementById('kategori').value = kategori;
-        document.getElementById('jumlah').value = jumlah;
-        document.getElementById('keterangan').value = keterangan ?? '';
-
-        modal.classList.add('show');
-    }
-
-    function closeModal() {
-        modal.classList.remove('show');
-    }
-
-    modal.addEventListener('click', function(event) {
-        if (event.target === modal) closeModal();
-    });
-
-    @if($errors->any())
-        modal.classList.add('show');
-    @endif
-</script>
 
 </body>
 </html>

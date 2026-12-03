@@ -12,6 +12,7 @@ class Penyaluran extends Model
         'kategori',
         'jumlah',
         'keterangan',
+        'foto_path',
     ];
 
     protected $casts = [

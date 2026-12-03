@@ -4,20 +4,20 @@ namespace App\Services;
 
 use App\Models\Pengumpulan;
 use App\Models\Penimbangan;
+use App\Models\Penyaluran;
 use Illuminate\Support\Facades\DB;
 
 class RekapBulananService
 {
     public function getRekap(int $bulan, int $tahun): array
     {
-        // Menghitung seluruh transaksi pengumpulan pada bulan terpilih
+        // Rekap pengumpulan
         $pengumpulan = Pengumpulan::query()
             ->whereMonth('tanggal_pengumpulan', $bulan)
             ->whereYear('tanggal_pengumpulan', $tahun);
 
         $jumlahPengumpulan = (clone $pengumpulan)->count();
 
-        // Menghitung total berat berdasarkan rincian pengumpulan
         $totalBeratPengumpulan = DB::table('detail_pengumpulans')
             ->join(
                 'pengumpulans',
@@ -29,7 +29,6 @@ class RekapBulananService
             ->whereYear('pengumpulans.tanggal_pengumpulan', $tahun)
             ->sum('detail_pengumpulans.berat');
 
-        // Menghitung berat berdasarkan jenis sampah
         $rincianPengumpulan = DB::table('detail_pengumpulans')
             ->join(
                 'pengumpulans',
@@ -54,22 +53,15 @@ class RekapBulananService
             ->orderBy('jenis_sampahs.nama')
             ->get();
 
-        // Mengambil transaksi penimbangan pada bulan terpilih
+        // Rekap penimbangan
         $penimbangan = Penimbangan::query()
             ->whereMonth('tanggal', $bulan)
             ->whereYear('tanggal', $tahun);
 
         $jumlahPenimbangan = (clone $penimbangan)->count();
+        $totalBeratPenimbangan = (clone $penimbangan)->sum('berat');
+        $totalNilaiPenimbangan = (clone $penimbangan)->sum('total');
 
-        // Menghitung total berat penimbangan
-        $totalBeratPenimbangan = (clone $penimbangan)
-            ->sum('berat');
-
-        // Menghitung total nilai rupiah berdasarkan harga historis
-        $totalNilaiPenimbangan = (clone $penimbangan)
-            ->sum('total');
-
-        // Rincian penimbangan berdasarkan jenis sampah
         $rincianPenimbangan = DB::table('penimbangans')
             ->join(
                 'jenis_sampahs',
@@ -89,6 +81,28 @@ class RekapBulananService
             ->orderBy('jenis_sampahs.nama')
             ->get();
 
+        // Rekap penyaluran dana
+        $penyaluran = Penyaluran::query()
+            ->whereMonth('tanggal_penyaluran', $bulan)
+            ->whereYear('tanggal_penyaluran', $tahun);
+
+        $jumlahPenyaluran = (clone $penyaluran)->count();
+        $totalDanaPenyaluran = (clone $penyaluran)->sum('jumlah');
+
+        $jumlahPenerima = (clone $penyaluran)
+            ->distinct()
+            ->count('nama_penerima');
+
+        $rincianPenyaluran = (clone $penyaluran)
+            ->select(
+                'kategori',
+                DB::raw('COUNT(*) as jumlah_transaksi'),
+                DB::raw('SUM(jumlah) as total_dana')
+            )
+            ->groupBy('kategori')
+            ->orderBy('kategori')
+            ->get();
+
         return [
             'bulan' => $bulan,
             'tahun' => $tahun,
@@ -106,11 +120,11 @@ class RekapBulananService
                 'rincian' => $rincianPenimbangan,
             ],
 
-            // Akan dihubungkan setelah fitur penyaluran tersedia
             'penyaluran' => [
-                'jumlah_transaksi' => 0,
-                'total_berat' => 0,
-                'rincian' => [],
+                'jumlah_transaksi' => $jumlahPenyaluran,
+                'jumlah_penerima' => $jumlahPenerima,
+                'total_dana' => (float) $totalDanaPenyaluran,
+                'rincian' => $rincianPenyaluran,
             ],
         ];
     }

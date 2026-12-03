@@ -1,0 +1,909 @@
+.nasabah-page {
+    background: #f8faf7;
+    color: #20392b;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.nasabah-main {
+    margin-left: 100px;
+    padding: 30px clamp(20px, 4vw, 58px) 20px;
+    min-height: 100vh;
+}
+
+.nasabah-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.nasabah-breadcrumb,
+.nasabah-section-label {
+    color: #718078;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.nasabah-topbar h1 {
+    margin: 8px 0 5px;
+    color: #123d2a;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+}
+
+.nasabah-topbar p,
+.nasabah-table-heading p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.nasabah-admin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nasabah-admin-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #e5f1e6;
+    color: #28734b;
+    font-size: 21px;
+}
+
+.nasabah-admin strong,
+.nasabah-admin span {
+    display: block;
+}
+
+.nasabah-admin strong {
+    color: #123d2a;
+    font-size: 13px;
+}
+
+.nasabah-admin span {
+    margin-top: 4px;
+    color: #718078;
+    font-size: 11px;
+}
+
+.nasabah-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 270px;
+    overflow: hidden;
+    padding: clamp(25px, 4vw, 48px);
+    border-radius: 25px;
+    background:
+        radial-gradient(circle at 85% 25%, rgba(184,217,169,.25), transparent 25%),
+        linear-gradient(120deg, #123d2a, #28734b 70%, #43845b);
+    color: white;
+    box-shadow: 0 18px 45px rgba(18,61,42,.13);
+}
+
+.nasabah-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+
+.nasabah-eyebrow {
+    color: #c6e2c4;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.nasabah-hero h2 {
+    margin: 13px 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(27px, 3.6vw, 42px);
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.nasabah-hero p {
+    max-width: 550px;
+    margin-bottom: 22px;
+    color: #e2eee3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.nasabah-hero-decoration {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+    margin-right: 5%;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 50%;
+    color: rgba(255,255,255,.6);
+}
+
+.nasabah-decoration-circle {
+    display: grid;
+    place-items: center;
+    width: 125px;
+    height: 125px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    background: rgba(255,255,255,.09);
+    font-size: 65px;
+}
+
+.nasabah-hero-decoration span {
+    position: absolute;
+    bottom: 12px;
+    right: 5px;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: #b8d9a9;
+    color: #123d2a;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.nasabah-primary-btn,
+.nasabah-secondary-btn,
+.nasabah-danger-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.nasabah-primary-btn {
+    background: #28734b;
+    color: #fff;
+    box-shadow: 0 7px 18px rgba(9,39,25,.15);
+}
+
+.nasabah-hero .nasabah-primary-btn {
+    background: #b8d9a9;
+    color: #123d2a;
+}
+
+.nasabah-primary-btn:hover {
+    background: #1c5e3a;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(9,39,25,.18);
+}
+
+.nasabah-hero .nasabah-primary-btn:hover {
+    background: #d0e8c5;
+}
+
+.nasabah-primary-btn:disabled,
+.nasabah-danger-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+.nasabah-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin: 24px 0;
+}
+
+.nasabah-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 115px;
+    padding: 22px;
+    border: 1px solid #e9efe8;
+    border-radius: 19px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(18,61,42,.035);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.nasabah-summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(18,61,42,.08);
+}
+
+.summary-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    font-size: 22px;
+}
+
+.summary-icon.green {
+    background: #e4f1e5;
+    color: #28734b;
+}
+
+.summary-icon.light {
+    background: #eff5eb;
+    color: #56845c;
+}
+
+.summary-icon.soft {
+    background: #edf5ee;
+    color: #123d2a;
+}
+
+.nasabah-summary-card span,
+.nasabah-summary-card strong,
+.nasabah-summary-card small {
+    display: block;
+}
+
+.nasabah-summary-card span {
+    color: #718078;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.nasabah-summary-card strong {
+    margin: 4px 0;
+    color: #123d2a;
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.nasabah-summary-card small {
+    color: #91a096;
+    font-size: 10px;
+}
+
+.nasabah-table-section {
+    overflow: hidden;
+    padding: 25px;
+    border: 1px solid #e9efe8;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(18,61,42,.04);
+}
+
+.nasabah-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 21px;
+    border-bottom: 1px solid #edf1ec;
+}
+
+.nasabah-table-heading h2 {
+    margin: 7px 0 4px;
+    color: #123d2a;
+    font-family: 'Manrope', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.nasabah-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 0;
+}
+
+.nasabah-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(100%, 420px);
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid #e3ebe2;
+    border-radius: 12px;
+    background: #fbfdfb;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.nasabah-search:focus-within {
+    border-color: #75a982;
+    box-shadow: 0 0 0 3px rgba(40,115,75,.09);
+}
+
+.nasabah-search span {
+    color: #56845c;
+    font-size: 24px;
+}
+
+.nasabah-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #20392b;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.nasabah-search input::placeholder {
+    color: #a0aaa1;
+}
+
+.nasabah-result-count {
+    color: #718078;
+    font-size: 11px;
+}
+
+.nasabah-result-count strong {
+    color: #28734b;
+}
+
+.nasabah-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #edf1ec;
+    border-radius: 14px;
+}
+
+.nasabah-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.nasabah-table thead {
+    background: #edf5ee;
+}
+
+.nasabah-table th {
+    padding: 15px 13px;
+    color: #45664e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .4px;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+.nasabah-table td {
+    padding: 15px 13px;
+    border-top: 1px solid #f0f3ef;
+    color: #526359;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.nasabah-table tbody tr {
+    transition: background .2s ease;
+}
+
+.nasabah-table tbody tr:hover {
+    background: #f5faf4;
+}
+
+.nasabah-code {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: #edf5ee;
+    color: #28734b;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.nasabah-name {
+    color: #20392b !important;
+    font-weight: 800;
+}
+
+.nasabah-rt {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #f0f5ec;
+    color: #45664e;
+    font-weight: 800;
+}
+
+.nasabah-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.nasabah-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.nasabah-action-btn:hover {
+    transform: translateY(-2px);
+}
+
+.nasabah-edit-btn {
+    background: #e5f1e6;
+    color: #28734b;
+}
+
+.nasabah-edit-btn:hover {
+    background: #d3e9d5;
+}
+
+.nasabah-history-btn {
+    background: #edf5ee;
+    color: #45664e;
+}
+
+.nasabah-history-btn:hover {
+    background: #dcebdd;
+}
+
+.nasabah-delete-btn {
+    background: #fff0ed;
+    color: #c04f40;
+}
+
+.nasabah-delete-btn:hover {
+    background: #ffe0da;
+}
+
+.nasabah-empty,
+.nasabah-loading {
+    padding: 38px 15px !important;
+    color: #829087 !important;
+    text-align: center;
+}
+
+.nasabah-empty strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #45664e;
+}
+
+.nasabah-loader {
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    margin-right: 8px;
+    border: 2px solid #dcebdd;
+    border-top-color: #28734b;
+    border-radius: 50%;
+    vertical-align: middle;
+    animation: nasabah-spin .7s linear infinite;
+}
+
+@keyframes nasabah-spin {
+    to { transform: rotate(360deg); }
+}
+
+.nasabah-mobile-note {
+    display: none;
+    padding-top: 12px;
+    color: #8a988d;
+    font-size: 10px;
+}
+
+.nasabah-footer {
+    padding: 25px 5px 10px;
+    color: #87948a;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* MODAL */
+.nasabah-modal {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+
+.nasabah-modal.open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.nasabah-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(9,39,25,.55);
+    backdrop-filter: blur(4px);
+}
+
+.nasabah-modal-panel,
+.nasabah-confirm-panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 620px);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 27px;
+    border: 1px solid #e8efe7;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 25px 80px rgba(0,0,0,.2);
+    transform: translateY(15px) scale(.98);
+    transition: transform .25s ease;
+}
+
+.nasabah-modal.open .nasabah-modal-panel,
+.nasabah-modal.open .nasabah-confirm-panel {
+    transform: translateY(0) scale(1);
+}
+
+.nasabah-modal-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.nasabah-modal-heading h2,
+.nasabah-confirm-panel h2 {
+    margin: 7px 0;
+    color: #123d2a;
+    font-family: 'Manrope', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.nasabah-modal-heading p,
+.nasabah-confirm-panel p {
+    color: #718078;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.nasabah-close-btn {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 10px;
+    background: #edf5ee;
+    color: #28734b;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.nasabah-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.nasabah-form-grid label {
+    display: block;
+    color: #45664e;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.nasabah-form-grid label span {
+    color: #c04f40;
+}
+
+.nasabah-form-grid label.full {
+    grid-column: 1 / -1;
+}
+
+.nasabah-form-grid input,
+.nasabah-form-grid textarea,
+.nasabah-form-grid select {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 13px;
+    border: 1px solid #e1eae0;
+    border-radius: 10px;
+    outline: 0;
+    background: #fbfdfb;
+    color: #20392b;
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.nasabah-form-grid input:focus,
+.nasabah-form-grid textarea:focus,
+.nasabah-form-grid select:focus {
+    border-color: #75a982;
+    box-shadow: 0 0 0 3px rgba(40,115,75,.09);
+}
+
+.nasabah-form-grid textarea {
+    resize: vertical;
+}
+
+.nasabah-form-error {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid #f5d3ce;
+    border-radius: 10px;
+    background: #fff3f1;
+    color: #b84638;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.nasabah-form-error.show {
+    display: block;
+}
+
+.nasabah-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 23px;
+}
+
+.nasabah-secondary-btn {
+    border: 1px solid #dce8dc;
+    background: #f3f7f2;
+    color: #45664e;
+}
+
+.nasabah-secondary-btn:hover {
+    background: #e6efe5;
+}
+
+.nasabah-danger-btn {
+    background: #c04f40;
+    color: #fff;
+}
+
+.nasabah-danger-btn:hover {
+    background: #a93d31;
+}
+
+.nasabah-confirm-panel {
+    width: min(100%, 420px);
+    text-align: center;
+}
+
+.nasabah-delete-icon {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+    border-radius: 18px;
+    background: #fff0ed;
+    color: #c04f40;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.nasabah-toast {
+    position: fixed;
+    z-index: 1200;
+    right: 25px;
+    bottom: 25px;
+    max-width: min(380px, calc(100vw - 40px));
+    padding: 14px 18px;
+    border: 1px solid #cce3ce;
+    border-radius: 12px;
+    background: #edf7ed;
+    color: #205c37;
+    box-shadow: 0 12px 35px rgba(18,61,42,.13);
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: .25s ease;
+}
+
+.nasabah-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nasabah-toast.error {
+    border-color: #f0cfca;
+    background: #fff0ed;
+    color: #a93d31;
+}
+
+/* TABLET */
+@media (max-width: 950px) {
+    .nasabah-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nasabah-hero-decoration {
+        width: 155px;
+        height: 155px;
+    }
+
+    .nasabah-decoration-circle {
+        width: 100px;
+        height: 100px;
+        font-size: 50px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 750px) {
+    .nasabah-main {
+        margin-left: 0;
+        padding: 25px 16px 95px;
+    }
+
+    .nasabah-topbar {
+        align-items: flex-start;
+    }
+
+    .nasabah-admin {
+        display: none;
+    }
+
+    .nasabah-hero {
+        min-height: auto;
+        padding: 27px 23px;
+        border-radius: 20px;
+    }
+
+    .nasabah-hero-decoration {
+        position: absolute;
+        right: -50px;
+        bottom: -35px;
+        width: 150px;
+        height: 150px;
+        opacity: .35;
+    }
+
+    .nasabah-hero-decoration span {
+        display: none;
+    }
+
+    .nasabah-hero-content {
+        max-width: 100%;
+    }
+
+    .nasabah-hero h2 {
+        font-size: 28px;
+    }
+
+    .nasabah-hero p {
+        max-width: 90%;
+    }
+
+    .nasabah-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .nasabah-summary-card {
+        min-height: 95px;
+        padding: 17px;
+    }
+
+    .nasabah-table-section {
+        padding: 18px 14px;
+        border-radius: 18px;
+    }
+
+    .nasabah-table-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nasabah-table-heading .nasabah-primary-btn {
+        width: 100%;
+    }
+
+    .nasabah-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .nasabah-search {
+        width: 100%;
+    }
+
+    .nasabah-result-count {
+        text-align: right;
+    }
+
+    .nasabah-mobile-note {
+        display: block;
+    }
+}
+
+@media (max-width: 480px) {
+    .nasabah-main {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .nasabah-topbar h1 {
+        font-size: 27px;
+    }
+
+    .nasabah-hero h2 {
+        font-size: 25px;
+    }
+
+    .nasabah-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nasabah-form-grid label.full {
+        grid-column: auto;
+    }
+
+    .nasabah-modal-panel,
+    .nasabah-confirm-panel {
+        padding: 21px 17px;
+    }
+
+    .nasabah-modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .nasabah-modal-actions button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nasabah-page *,
+    .nasabah-page *::before,
+    .nasabah-page *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* FIX: Pastikan bagian daftar nasabah selalu terlihat */
+.nasabah-table-section {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+.nasabah-table-section * {
+    visibility: visible;
+}
